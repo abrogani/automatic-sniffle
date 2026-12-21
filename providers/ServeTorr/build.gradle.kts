@@ -21,28 +21,14 @@ flxProvider {
 
     changelog =
         """
-        # v0.0.3
+        # v0.0.4
 
-        - Torrent engine updated to v5.
-
-        # v0.0.2
-
-        - Torrent engine updated to v1.
-
-        # v0.0.1
-
-        First release.
-
-        - Plays torrent links (magnets, .torrent files, info hashes) from all your other providers.
-        - Torrents are only fetched when you press play; the right file or episode is picked for you.
-        - Torrent engine downloaded on demand, only reachable from this device. Stops when idle, and on Wi-Fi only if you want.
-        - Torrent list, cache cleanup and full engine settings.
-        - Engine updates download automatically.
+        - Torrent engine updated to v7.
         """.trimIndent()
 
     versionMajor = 0
     versionMinor = 0
-    versionPatch = 3
+    versionPatch = 4
     versionBuild = 0
 
     iconUrl = "https://i.imgur.com/8DkFv24.png"
