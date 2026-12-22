@@ -165,6 +165,8 @@ Lifecycle quirks handled:
   before the takeover existed.
 - **Stale proxy.** If a copy still owns the port, `GET /torrent-proxy/ping` returns its engine version. We reuse the proxy
   only when it matches ours; otherwise it would answer for an engine that's no longer installed, so we take a free port.
+- **Restart notice.** An engine that's already loaded can't be replaced until the app restarts. A toast says so once the
+  updated engine is installed, and again when a torrent link is requested (at most every 30 s, since players retry).
 - **Concurrent provider copies.** Install, remove, purge and Clear cache share one lock across every copy in the
   process (a semaphore in `System.getProperties()` plus a file lock). Temp files are unique per attempt. Automatic
   updates run only if this copy is still registered in `pluginsMap`, and are skipped when a newer engine is installed.

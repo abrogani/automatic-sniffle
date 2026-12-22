@@ -1,5 +1,6 @@
 package com.abrogani.servetorr.proxy
 
+import com.abrogani.servetorr.engine.EngineRestartRequired
 import com.abrogani.servetorr.engine.EngineSource
 import com.abrogani.servetorr.engine.TorrentBackend
 import com.abrogani.servetorr.link.ProxyUrl
@@ -443,6 +444,23 @@ class LinkProxyTest {
         second.stop()
         expectThat(second.port).isNull()
         expectThat(request(port, LinkProxy.PING_PATH).status).isEqualTo(200)
+    }
+
+    @Test
+    fun `a link that needs an app restart notifies the user`() {
+        val notices = AtomicInteger()
+        val backend = FakeBackend(startError = EngineRestartRequired("restart"), files = { seasonPack })
+        val p = LinkProxy(backend, onRestartRequired = { notices.incrementAndGet() }).also { proxies += it }
+        val port = runBlocking { p.start(0)!! }
+
+        expectThat(request(port, target()).status).isEqualTo(502)
+        expectThat(notices.get()).isEqualTo(1)
+
+        backend.startError = IllegalStateException("other")
+        expectThat(request(port, target()).status).isEqualTo(502)
+        backend.startError = null
+        expectThat(request(port, target()).status).isEqualTo(302)
+        expectThat(notices.get()).isEqualTo(1)
     }
 
     @Test

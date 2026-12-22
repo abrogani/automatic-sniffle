@@ -17,6 +17,7 @@ import com.abrogani.servetorr.lifecycle.PreviousCopies
 import com.abrogani.servetorr.link.TorrentLinkRewriter
 import com.abrogani.servetorr.net.LoopbackCleartext
 import com.abrogani.servetorr.net.NetworkPolicy
+import com.abrogani.servetorr.notice.RestartNotice
 import com.abrogani.servetorr.proxy.LinkProxy
 import com.abrogani.servetorr.settings.DEFAULT_IDLE_STOP_MINUTES
 import com.abrogani.servetorr.settings.DEFAULT_PORT
@@ -80,7 +81,11 @@ class ServeTorr : ProviderPlugin() {
 
     private val streamsToggle = MutableStateFlow<StreamsToggle?>(null)
 
-    private val proxy by lazy { LinkProxy(engine, blockReason = network::blockReason) }
+    private val restartNotice by lazy { RestartNotice.toasts { application } }
+
+    private val proxy by lazy {
+        LinkProxy(engine, blockReason = network::blockReason, onRestartRequired = restartNotice::onLinkRequested)
+    }
 
     private val network by lazy { NetworkPolicy(application, wifiOnly = { settings.getBool(WIFI_ONLY_KEY, DEFAULT_WIFI_ONLY) }) }
 
@@ -119,6 +124,7 @@ class ServeTorr : ProviderPlugin() {
                 .collect { stopEngineIfBlocked() }
         }
         proxy.start(settings.getInt(PORT_KEY, DEFAULT_PORT).takeIf { it.isValidPort() } ?: DEFAULT_PORT)
+        scope.launch { restartNotice.watch(engine.state) }
         scope.launch { updateEngineIfNeeded() }
         scope.launch { purgeStaleLinksOnInstall() }
     }

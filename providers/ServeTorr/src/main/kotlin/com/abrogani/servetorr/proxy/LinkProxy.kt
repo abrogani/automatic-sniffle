@@ -36,6 +36,7 @@ internal class LinkProxy(
     private val maxConnections: Int = 32,
     private val readTimeoutMillis: Int = 5_000,
     engineVersion: String = EngineSource.VERSION,
+    private val onRestartRequired: () -> Unit = {},
 ) {
     private val signature = signature(engineVersion)
 
@@ -85,7 +86,7 @@ internal class LinkProxy(
                 Running(
                     server = server,
                     scope = scope,
-                    resolver = LinkResolver(backend, scope, resolveTimeout, blockReason),
+                    resolver = LinkResolver(backend, scope, resolveTimeout, blockReason, onRestartRequired),
                     permits = Semaphore(maxConnections),
                     sockets = Collections.synchronizedSet(HashSet()),
                 )

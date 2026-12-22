@@ -1,5 +1,6 @@
 package com.abrogani.servetorr.proxy
 
+import com.abrogani.servetorr.engine.EngineRestartRequired
 import com.abrogani.servetorr.engine.TorrentBackend
 import com.abrogani.servetorr.link.FileSelector
 import com.abrogani.servetorr.link.ProxyUrl
@@ -20,6 +21,7 @@ internal class LinkResolver(
     private val scope: CoroutineScope,
     private val timeout: Duration,
     private val blockReason: suspend () -> String? = { null },
+    private val onRestartRequired: () -> Unit = {},
 ) {
     sealed interface Outcome {
         val message: String
@@ -48,6 +50,7 @@ internal class LinkResolver(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
+                if (e is EngineRestartRequired) onRestartRequired()
                 return Outcome.Failed(e.message ?: "The torrent engine failed to start")
             } ?: return Outcome.Unavailable("The torrent engine isn't installed. Install it from the Torrent provider's settings.")
 
