@@ -1,5 +1,6 @@
 package com.abrogani.servetorr.proxy
 
+import com.abrogani.servetorr.engine.EngineSource
 import com.abrogani.servetorr.engine.TorrentBackend
 import com.abrogani.servetorr.link.ProxyUrl
 import com.abrogani.servetorr.link.TorrentFile
@@ -23,6 +24,7 @@ import strikt.assertions.all
 import strikt.assertions.contains
 import strikt.assertions.isEqualTo
 import strikt.assertions.isLessThan
+import strikt.assertions.isNotEqualTo
 import strikt.assertions.isNotNull
 import strikt.assertions.isNull
 import strikt.assertions.isTrue
@@ -143,7 +145,7 @@ class LinkProxyTest {
         val reply = request(port, LinkProxy.PING_PATH)
 
         expectThat(reply.status).isEqualTo(200)
-        expectThat(reply.body).isEqualTo(LinkProxy.SIGNATURE)
+        expectThat(reply.body).isEqualTo(LinkProxy.signature(EngineSource.VERSION))
         expectThat(reply.headers["Connection"]).isEqualTo("close")
     }
 
@@ -441,6 +443,43 @@ class LinkProxyTest {
         second.stop()
         expectThat(second.port).isNull()
         expectThat(request(port, LinkProxy.PING_PATH).status).isEqualTo(200)
+    }
+
+    @Test
+    fun `a copy built for another engine is never reused`() {
+        val oldBackend = FakeBackend(port = null, files = { error("unused") })
+        val old = LinkProxy(oldBackend, engineVersion = "5").also { proxies += it }
+        val oldPort = runBlocking { old.start(0)!! }
+        val new = LinkProxy(FakeBackend(files = { seasonPack }), engineVersion = "7").also { proxies += it }
+
+        val newPort = runBlocking { new.start(oldPort) }
+
+        expectThat(newPort).isNotNull().isNotEqualTo(oldPort)
+        expectThat(new.port).isEqualTo(newPort)
+        expectThat(request(oldPort, target()).status).isEqualTo(503)
+        expectThat(request(newPort!!, target()).status).isEqualTo(302)
+    }
+
+    @Test
+    fun `a released build without an engine version in its ping is never reused`() {
+        ServerSocket(0, 50, InetAddress.getByName("127.0.0.1")).use { released ->
+            thread(isDaemon = true) {
+                runCatching {
+                    while (true) {
+                        released.accept().use { s ->
+                            s.getInputStream().read(ByteArray(1024))
+                            s.getOutputStream().write("HTTP/1.1 200 OK\r\n\r\nFlixclusive Torrent proxy v1".toByteArray())
+                        }
+                    }
+                }
+            }
+            val new = proxy(FakeBackend(files = { seasonPack }))
+
+            val port = runBlocking { new.start(released.localPort) }
+
+            expectThat(port).isNotNull().isNotEqualTo(released.localPort)
+            expectThat(request(port!!, target()).status).isEqualTo(302)
+        }
     }
 
     @Test

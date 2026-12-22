@@ -1,5 +1,6 @@
 package com.abrogani.servetorr.proxy
 
+import com.abrogani.servetorr.engine.EngineSource
 import com.abrogani.servetorr.engine.TorrentBackend
 import com.abrogani.servetorr.link.ProxyUrl
 import com.flixclusive.core.util.coroutines.FlxDispatchers.Companion.withIOContext
@@ -34,7 +35,12 @@ internal class LinkProxy(
     private val resolveTimeout: Duration = 30.seconds,
     private val maxConnections: Int = 32,
     private val readTimeoutMillis: Int = 5_000,
+    engineVersion: String = EngineSource.VERSION,
 ) {
+    private val signature = signature(engineVersion)
+
+    private enum class PortOwner { SAME_ENGINE, OTHER_ENGINE, OTHER_APP }
+
     private class Running(
         val server: ServerSocket,
         val scope: CoroutineScope,
@@ -58,27 +64,21 @@ internal class LinkProxy(
             }
 
             val server =
-                withIOContext {
-                    try {
-                        ServerSocket().apply {
-                            reuseAddress = true
-                            bind(InetSocketAddress(LOOPBACK_V4, port), BACKLOG)
-                        }
-                    } catch (e: IOException) {
-                        if (e !is BindException) warnLog("[ServeTorr] Couldn't open the torrent proxy on port $port: $e")
-                        null
+                bind(port) ?: when (withIOContext { ownerOf(port) }) {
+                    PortOwner.SAME_ENGINE -> {
+                        infoLog("[ServeTorr] Reusing the torrent proxy already listening on port $port")
+                        reusedPort = port
+                        return@withLock port
+                    }
+                    PortOwner.OTHER_ENGINE -> {
+                        warnLog("[ServeTorr] Port $port is held by a copy of the provider built for another engine; using a free port until the app restarts")
+                        bind(0) ?: return@withLock null
+                    }
+                    PortOwner.OTHER_APP -> {
+                        warnLog("[ServeTorr] Port $port is used by another app; torrent links won't be rewritten. Pick another port in the Torrent settings.")
+                        return@withLock null
                     }
                 }
-
-            if (server == null) {
-                if (withIOContext { isOurProxy(port) }) {
-                    infoLog("[ServeTorr] Reusing the torrent proxy already listening on port $port")
-                    reusedPort = port
-                    return@withLock port
-                }
-                warnLog("[ServeTorr] Port $port is used by another app; torrent links won't be rewritten. Pick another port in the Torrent settings.")
-                return@withLock null
-            }
 
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             val state =
@@ -93,6 +93,20 @@ internal class LinkProxy(
             thread(name = "Torrent-proxy-${server.localPort}", isDaemon = true) { acceptLoop(state) }
             infoLog("[ServeTorr] Torrent proxy listening on 127.0.0.1:${server.localPort}")
             server.localPort
+        }
+
+    private suspend fun bind(port: Int): ServerSocket? =
+        withIOContext {
+            val socket = ServerSocket()
+            try {
+                socket.reuseAddress = true
+                socket.bind(InetSocketAddress(LOOPBACK_V4, port), BACKLOG)
+                socket
+            } catch (e: IOException) {
+                runCatching { socket.close() }
+                if (e !is BindException) warnLog("[ServeTorr] Couldn't open the torrent proxy on port $port: $e")
+                null
+            }
         }
 
     fun stop() {
@@ -164,7 +178,7 @@ internal class LinkProxy(
         if (request.method != "GET" && request.method != "HEAD") {
             return HttpResponse(405, "Only GET and HEAD are supported", listOf("Allow" to "GET, HEAD"))
         }
-        if (request.path == PING_PATH) return HttpResponse(200, SIGNATURE)
+        if (request.path == PING_PATH) return HttpResponse(200, signature)
         if (!request.path.startsWith(ProxyUrl.PATH_PREFIX)) return HttpResponse(404, "Not found")
 
         val parsed = ProxyUrl.parseQuery(request.rawQuery) ?: return HttpResponse(400, "Missing or invalid torrent link")
@@ -181,7 +195,7 @@ internal class LinkProxy(
         runCatching { socket.shutdownOutput() }
     }
 
-    private fun isOurProxy(port: Int): Boolean =
+    private fun ownerOf(port: Int): PortOwner =
         try {
             Socket().use { socket ->
                 socket.connect(InetSocketAddress(LOOPBACK_V4, port), PROBE_TIMEOUT_MILLIS)
@@ -199,15 +213,24 @@ internal class LinkProxy(
                     reply.write(buffer, 0, count)
                 }
                 val text = reply.toString(Charsets.UTF_8.name())
-                text.startsWith("HTTP/1.1 200 ") && text.substringAfter("\r\n\r\n") == SIGNATURE
+                val body = text.substringAfter("\r\n\r\n")
+                when {
+                    !text.startsWith("HTTP/1.1 200 ") -> PortOwner.OTHER_APP
+                    body == signature -> PortOwner.SAME_ENGINE
+                    body.startsWith(SIGNATURE_PREFIX) -> PortOwner.OTHER_ENGINE
+                    else -> PortOwner.OTHER_APP
+                }
             }
         } catch (e: IOException) {
-            false
+            PortOwner.OTHER_APP
         }
 
     companion object {
         const val PING_PATH = "/torrent-proxy/ping"
-        const val SIGNATURE = "Flixclusive Torrent proxy v1"
+        private const val SIGNATURE_PREFIX = "Flixclusive Torrent proxy v"
+
+        fun signature(engineVersion: String) = "${SIGNATURE_PREFIX}2, engine $engineVersion"
+
         private const val BACKLOG = 64
         private const val MAX_HEAD_BYTES = 16 * 1024
         private const val MAX_PROBE_BYTES = 4 * 1024

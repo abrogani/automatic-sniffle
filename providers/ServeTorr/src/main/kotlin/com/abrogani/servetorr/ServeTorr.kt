@@ -13,6 +13,7 @@ import com.abrogani.servetorr.intercept.HostCapability
 import com.abrogani.servetorr.intercept.StaleLinkPolicy
 import com.abrogani.servetorr.intercept.StreamsToggle
 import com.abrogani.servetorr.intercept.LinkInterceptor
+import com.abrogani.servetorr.lifecycle.PreviousCopies
 import com.abrogani.servetorr.link.TorrentLinkRewriter
 import com.abrogani.servetorr.net.LoopbackCleartext
 import com.abrogani.servetorr.net.NetworkPolicy
@@ -88,8 +89,11 @@ class ServeTorr : ProviderPlugin() {
     }
 
     init {
+        val previousCopies = claimFromPreviousCopies()
         scope.launch {
             try {
+                awaitInjectedSettings() ?: return@launch
+                PreviousCopies.unload(previousCopies.filter { PreviousCopies.isReplacedBy(it, this@ServeTorr) }, application)
                 LoopbackCleartext.install()
                 interceptor.install(application)
                 scope.launch { watchStreamsToggle() }
@@ -101,8 +105,13 @@ class ServeTorr : ProviderPlugin() {
         }
     }
 
+    private fun claimFromPreviousCopies(): List<ProviderPlugin> =
+        runCatching {
+            PreviousCopies.claim(this, HostProviderRegistry.findPluginsFlow(application)?.value?.values)
+        }.onFailure { warnLog("[ServeTorr] Could not look for previous copies of the provider: $it") }
+            .getOrDefault(emptyList())
+
     private suspend fun startProxy() {
-        awaitInjectedSettings() ?: return
         network.watch { scope.launch { stopEngineIfBlocked() } }
         scope.launch {
             settings.getBoolAsFlow(WIFI_ONLY_KEY, DEFAULT_WIFI_ONLY)
@@ -190,6 +199,7 @@ class ServeTorr : ProviderPlugin() {
     }
 
     override suspend fun onUnload(context: Context) {
+        PreviousCopies.release(this)
         scope.cancel()
         interceptor.uninstall()
         proxy.stop()

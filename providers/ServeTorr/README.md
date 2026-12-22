@@ -158,8 +158,13 @@ Lifecycle quirks handled:
   it's gone. Wrappers from other copies are recognised by class name.
 - **Factory bindings.** `providerRepositoryImplProvider` is an unscoped factory, and calling `get()` would build a
   second, empty repository. Only memoizing `DoubleCheck`/`SingleCheck` instances are unwrapped.
-- **Stale proxy after a host update.** The old copy's proxy may still own the port. `GET /torrent-proxy/ping`
-  identifies it so we can reuse it.
+- **Takeover after an update.** Since the host doesn't unload the old copy, the new one does: its constructor runs before
+  the host replaces the registry entry, so it picks up the old instance from `pluginsMap` (or from a system property when
+  a profile switch already cleared the map) and calls its `onUnload` before starting. Copies with another provider id
+  (a debug build next to a release one) are left alone. This also works on copies released
+  before the takeover existed.
+- **Stale proxy.** If a copy still owns the port, `GET /torrent-proxy/ping` returns its engine version. We reuse the proxy
+  only when it matches ours; otherwise it would answer for an engine that's no longer installed, so we take a free port.
 - **Concurrent provider copies.** Install, remove, purge and Clear cache share one lock across every copy in the
   process (a semaphore in `System.getProperties()` plus a file lock). Temp files are unique per attempt. Automatic
   updates run only if this copy is still registered in `pluginsMap`, and are skipped when a newer engine is installed.
