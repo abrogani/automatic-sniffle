@@ -37,7 +37,7 @@ internal class RestartNotice(
     }
 
     companion object {
-        const val UPDATED = "ServeTorr was updated. Restart the app to play torrents."
+        const val UPDATED = "ServeTorr was updated. Restart the app to use it."
         const val LINK_REQUESTED = "Restart the app to play torrents with ServeTorr."
         const val REPEAT_AFTER_MILLIS = 30_000L
 
