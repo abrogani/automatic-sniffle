@@ -99,6 +99,34 @@ internal class PluginStore(
             }
         }
 
+    suspend fun updateAll(context: Context): Int {
+        val installed = plugins()
+        val known = repos().filter { repo -> installed.any { it.repoUrl == repo.url } }
+
+        return known.sumOf { repo ->
+            val remotes = try {
+                listing(repo.url).plugins.associateBy { it.internalName }
+            } catch (e: Throwable) {
+                if (e is CancellationException) throw e
+                warnLog("[Cs3] Could not check ${repo.name} for updates: $e")
+                return@sumOf 0
+            }
+
+            installed.filter { it.repoUrl == repo.url }.count { plugin ->
+                val remote = remotes[plugin.remote.internalName] ?: return@count false
+                if (!shouldUpdate(plugin, remote)) return@count false
+
+                try {
+                    update(context, plugin, remote) == UpdateResult.Updated
+                } catch (e: Throwable) {
+                    if (e is CancellationException) throw e
+                    warnLog("[Cs3] Could not update ${plugin.name}: $e")
+                    false
+                }
+            }
+        }
+    }
+
     suspend fun remove(key: String) = installLock.withLock {
         host.unload(key)
         files.delete(key)
@@ -121,8 +149,11 @@ internal class PluginStore(
         return load(context, plugin)
     }
 
-    suspend fun loadEnabled(context: Context): List<Pair<InstalledPlugin, LoadedPlugin>> =
-        plugins().filter { it.enabled }.mapNotNull { plugin ->
+    suspend fun loadEnabled(
+        context: Context,
+        filter: (InstalledPlugin) -> Boolean = { true },
+    ): List<Pair<InstalledPlugin, LoadedPlugin>> =
+        plugins().filter { it.enabled && filter(it) }.mapNotNull { plugin ->
             loadOrNull(context, plugin)?.let { plugin to it }
         }
 
@@ -157,8 +188,11 @@ internal class PluginStore(
     private suspend fun editPlugins(block: (List<InstalledPlugin>) -> List<InstalledPlugin>) =
         stateLock.withLock { settings.setObject(PLUGINS_KEY, block(plugins())) }
 
-    private companion object {
-        const val REPOS_KEY = "repos"
-        const val PLUGINS_KEY = "plugins"
+    companion object {
+        private const val REPOS_KEY = "repos"
+        private const val PLUGINS_KEY = "plugins"
+
+        fun shouldUpdate(plugin: InstalledPlugin, remote: RemotePlugin): Boolean =
+            !remote.isDown && remote.version > plugin.version && remote.version != plugin.badVersion
     }
 }

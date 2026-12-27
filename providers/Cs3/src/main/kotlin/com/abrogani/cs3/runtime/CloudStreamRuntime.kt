@@ -2,6 +2,7 @@ package com.abrogani.cs3.runtime
 
 import android.content.Context
 import com.flixclusive.core.util.log.warnLog
+import com.lagradost.cloudstream3.LoadResponse
 import com.lagradost.cloudstream3.UnsafeSSL
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream3.insecureApp
@@ -35,6 +36,12 @@ internal object CloudStreamRuntime {
                 .invoke(app.getField("Companion").get(null), context)
         }
         attempt("cryptography provider") { registerCryptography() }
+        attempt("tracker prefixes") {
+            LoadResponse.malIdPrefix = "mal"
+            LoadResponse.kitsuIdPrefix = "kitsu"
+            LoadResponse.aniListIdPrefix = "anilist"
+            LoadResponse.simklIdPrefix = "simkl"
+        }
         attempt("http client") { setHttpClients(context) }
     }
 
