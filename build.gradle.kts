@@ -22,7 +22,8 @@ val csJar = csJarFolder.resolve("cloudstream.jar")
 
 // Providers that are CloudStream (CS3) adapters
 val cs3Providers = setOf(
-    "StreamPlay"
+    "StreamPlay",
+    "Cs3",
 )
 
 subprojects {

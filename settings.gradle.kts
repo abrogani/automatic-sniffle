@@ -43,6 +43,7 @@ include(
     "FlixHQ",
     "LookMovie",
     "ServeTorr",
+    "Cs3",
 )
 
 rootProject.children.forEach {
