@@ -34,6 +34,10 @@ flxProvider {
 
     changelog =
         """
+        # v1.1.1
+
+        - Updated the bundled CloudStream libraries to match the current CloudStream release.
+
         # v1.1.0
 
         - The StreamPlay plugin is now downloaded on first use instead of being bundled, and can be updated without a new release of this provider.
@@ -48,7 +52,7 @@ flxProvider {
 
     versionMajor = 1
     versionMinor = 1
-    versionPatch = 0
+    versionPatch = 1
     versionBuild = 0
 
     iconUrl = "https://i3.wp.com/yt3.googleusercontent.com/ytc/AIdro_nCBArSmvOc6o-k2hTYpLtQMPrKqGtAw_nC20rxm70akA=s900-c-k-c0x00ffffff-no-rj?ssl=1"
