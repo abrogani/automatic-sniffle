@@ -9,6 +9,7 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,15 +20,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -45,6 +49,7 @@ import com.abrogani.cloudstream.repo.Repo
 import com.abrogani.cloudstream.settings.theme.CloudStreamColors
 import com.abrogani.cloudstream.settings.theme.CloudStreamIcons
 import com.lagradost.cloudstream3.utils.SubtitleHelper
+import java.util.Locale
 
 internal fun flagOf(language: String?): String? =
     runCatching { SubtitleHelper.getFlagFromIso(language) }.getOrNull()
@@ -203,9 +208,13 @@ internal fun LanguageSheet(
     onSelect: (String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = CloudStreamColors.Surface) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = CloudStreamColors.Surface,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
         FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 32.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -214,23 +223,37 @@ internal fun LanguageSheet(
                     if (language == selected) CloudStreamColors.Primary else CloudStreamColors.Bar,
                     label = "language",
                 )
-                Box(
+                Column(
                     modifier = Modifier
-                        .size(60.dp)
+                        .size(width = 78.dp, height = 72.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(background)
                         .selectable(selected = language == selected, role = Role.RadioButton) { onSelect(language) }
-                        .semantics { contentDescription = language ?: "All languages" },
-                    contentAlignment = Alignment.Center,
+                        .padding(horizontal = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
                 ) {
                     val flag = flagOf(language)
-                    when {
-                        language == null -> Icon(CloudStreamIcons.Globe, contentDescription = null)
-                        flag != null -> Text(flag, fontSize = 28.sp)
-                        else -> Text(language, style = MaterialTheme.typography.labelLarge)
+                    if (flag != null) {
+                        Text(flag, fontSize = 24.sp)
+                    } else {
+                        Icon(CloudStreamIcons.Globe, contentDescription = null)
                     }
+                    Text(
+                        text = language?.let(::languageName) ?: "All",
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
     }
+}
+
+private fun languageName(tag: String): String {
+    val language = Locale.forLanguageTag(tag.replace('_', '-')).displayLanguage
+    if (language.isNotBlank() && !language.equals(tag, ignoreCase = true)) return language
+
+    return runCatching { Locale("", tag).displayCountry }.getOrNull()?.takeIf { it.isNotBlank() } ?: tag
 }

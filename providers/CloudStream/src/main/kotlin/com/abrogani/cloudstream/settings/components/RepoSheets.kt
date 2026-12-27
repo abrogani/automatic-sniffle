@@ -66,11 +66,10 @@ internal fun AddRepoSheet(adding: Boolean, onAdd: (String) -> Unit, onDismiss: (
                     color = CloudStreamColors.Muted,
                 )
             }
-            Tile(
+            ActionButton(
                 icon = CloudStreamIcons.Add,
                 label = "Add",
                 onClick = { onAdd(input) },
-                selected = input.isNotBlank(),
                 enabled = input.isNotBlank(),
                 busy = adding,
                 modifier = Modifier.fillMaxWidth(),
@@ -100,12 +99,11 @@ internal fun RemoveRepoSheet(repo: Repo, installed: Int, onRemove: () -> Unit, o
                     }
                 }
             }
-            Tile(
+            ActionButton(
                 icon = CloudStreamIcons.Delete,
                 label = "Remove repository",
                 onClick = onRemove,
-                selected = true,
-                accent = CloudStreamColors.Alert,
+                color = CloudStreamColors.Alert,
                 modifier = Modifier.fillMaxWidth(),
             )
         }

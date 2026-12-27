@@ -87,11 +87,10 @@ internal fun PluginSheet(item: PluginItem, actions: PluginActions, onDismiss: ()
 
             AnimatedContent(targetState = item.installed != null, label = "installed") { installed ->
                 if (installed) InstalledTiles(item, actions) else {
-                    Tile(
+                    ActionButton(
                         icon = CloudStreamIcons.Download,
                         label = "Install",
                         onClick = actions.install,
-                        selected = true,
                         busy = item.busy,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -115,11 +114,10 @@ private fun InstalledTiles(item: PluginItem, actions: PluginActions) {
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         AnimatedVisibility(visible = item.update != null) {
-            Tile(
+            ActionButton(
                 icon = CloudStreamIcons.Update,
                 label = "Update to v${item.update?.version ?: installed.version}",
                 onClick = actions.update,
-                selected = true,
                 busy = item.busy,
                 modifier = Modifier.fillMaxWidth(),
             )

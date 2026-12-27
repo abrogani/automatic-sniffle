@@ -31,30 +31,41 @@ internal class CloudStreamMediaLinkApi(
         onLinkFound: (MediaLink) -> Unit,
     ) {
         val ref = MediaRef.decode(media.id)
-        val tasks = if (ref != null) listOf(own(ref, media, episode)) else crossMatched(media, episode)
+        val result = if (ref == null) {
+            collector.collect(crossMatched(media, episode), onLinkFound)
+        } else {
+            collector.collect(own(ref, media, episode), { others(ref, media, episode) }, onLinkFound)
+        }
 
-        val result = collector.collect(tasks, onLinkFound)
-        infoLog("[CloudStream] ${media.title}: ${result.links} links, ${result.failures.size} of ${tasks.size} lookups failed")
+        infoLog("[CloudStream] ${media.title}: ${result.links} links, ${result.failures.size} lookups failed")
         result.failures.forEach { warnLog("[CloudStream] ${it.message}") }
 
         if (ref != null && result.links == 0) result.failures.firstOrNull()?.let { throw it }
     }
 
-    private suspend fun own(ref: MediaRef, media: MediaMetadata, episode: Episode?): LinkTask {
+    private fun own(ref: MediaRef, media: MediaMetadata, episode: Episode?): LinkTask = { emit ->
         val target = caller.api(ref)
+        val data = episode?.let { EpisodeData.decode(it.id) }
+            ?: media.customProperties[DATA_PROPERTY]?.let(EpisodeData::decode)
+            ?: metadata.load(ref).movieData().orEmpty()
 
-        return { emit ->
-            val data = episode?.let { EpisodeData.decode(it.id) }
-                ?: media.customProperties[DATA_PROPERTY]?.let(EpisodeData::decode)
-                ?: metadata.load(ref).movieData().orEmpty()
-
-            caller.call(target, OWN_TIMEOUT_MS) { loadLinks(target, data, emit) }
-        }
+        caller.call(target, OWN_TIMEOUT_MS) { loadLinks(target, data, emit) }
     }
 
-    private suspend fun crossMatched(media: MediaMetadata, episode: Episode?): List<LinkTask> =
+    private suspend fun others(ref: MediaRef, media: MediaMetadata, episode: Episode?): List<LinkTask> {
+        val (wanted, wantedEpisode) = CloudStreamCrossMatchApi.toFallback(media, episode, media.providerId)
+        infoLog("[CloudStream] ${ref.api} has no stream for ${media.title}, asking the others for ${wanted.title}")
+
+        return crossMatched(wanted, wantedEpisode) { it.plugin.key != ref.plugin || it.api.name != ref.api }
+    }
+
+    private suspend fun crossMatched(
+        media: MediaMetadata,
+        episode: Episode?,
+        include: (PluginApi) -> Boolean = { true },
+    ): List<LinkTask> =
         caller.apis()
-            .filter { MediaFinder.supports(it.api, media, episode) }
+            .filter { include(it) && MediaFinder.supports(it.api, media, episode) }
             .map { target ->
                 { emit ->
                     caller.call(target, OWN_TIMEOUT_MS) {

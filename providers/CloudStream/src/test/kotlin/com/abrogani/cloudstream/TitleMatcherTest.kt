@@ -30,6 +30,21 @@ class TitleMatcherTest {
     }
 
     @Test
+    fun `cleans plugin titles without touching real ones`() {
+        mapOf(
+            "Amélie" to "Amélie",
+            "Ocean's Eleven (2001)" to "Ocean's Eleven",
+            "Blade Runner 2049" to "Blade Runner 2049",
+            "[REC]" to "[REC]",
+            "도깨비" to "도깨비",
+            "Solo Leveling: 2nd Season" to "Solo Leveling",
+            "Apollo 13" to "Apollo 13",
+            "Dark S2 Dubbed" to "Dark",
+        ).forEach { (title, name) -> assertEquals(name, TitleMatcher.clean(title).name) }
+        assertEquals(2, TitleMatcher.clean("Dark S2 Dubbed").season)
+    }
+
+    @Test
     fun `titles that contain a year still match`() {
         assertNotNull(TitleMatcher.match(movie("Wonder Woman 1984", 2020), "Wonder Woman 1984", null))
         assertNotNull(TitleMatcher.match(movie("Wonder Woman 1984", 2020), "Wonder Woman 1984 (2020)", null))

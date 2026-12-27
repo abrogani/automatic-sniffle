@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
@@ -63,7 +62,7 @@ import com.abrogani.cloudstream.settings.components.RepoRow
 import com.abrogani.cloudstream.settings.components.RoundButton
 import com.abrogani.cloudstream.settings.components.SearchField
 import com.abrogani.cloudstream.settings.components.Shelf
-import com.abrogani.cloudstream.settings.components.Tile
+import com.abrogani.cloudstream.settings.components.ActionButton
 import com.abrogani.cloudstream.settings.components.flagOf
 import com.abrogani.cloudstream.settings.theme.CloudStreamColors
 import com.abrogani.cloudstream.settings.theme.CloudStreamIcons
@@ -315,12 +314,10 @@ private fun Welcome(onAdd: () -> Unit) {
             },
         )
         Text("Add a repository to get plugins", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium)
-        Tile(
+        ActionButton(
             icon = CloudStreamIcons.Add,
             label = "Add repository",
             onClick = onAdd,
-            selected = true,
-            modifier = Modifier.widthIn(min = 200.dp),
         )
         BreakageNote()
     }

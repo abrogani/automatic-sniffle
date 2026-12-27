@@ -1,6 +1,7 @@
 package com.abrogani.cloudstream.feature
 
 import com.abrogani.cloudstream.repo.PluginStore
+import com.abrogani.cloudstream.util.toReleaseDate
 import com.flixclusive.model.media.MediaMetadata
 import com.flixclusive.model.media.Movie
 import com.flixclusive.model.media.Show
@@ -59,6 +60,19 @@ internal class CloudStreamCrossMatchApi(
                 totalEpisodes = media.totalEpisodes,
                 totalSeasons = media.totalSeasons,
             )
+        }
+
+        fun toFallback(media: MediaMetadata, episode: Episode?, providerId: String): Pair<MediaMetadata, Episode?> {
+            val clean = TitleMatcher.clean(media.title)
+            val season = clean.season?.takeIf { episode?.season == 1 && it > 1 }
+            val year = if (season == null) media.releaseDate ?: clean.year?.toReleaseDate() else null
+            val request = when (val filled = toRequest(media, providerId)) {
+                is Movie -> filled.copy(title = clean.name, releaseDate = year)
+                is Show -> filled.copy(title = clean.name, releaseDate = year)
+                else -> filled
+            }
+
+            return request to if (season == null) episode else episode?.copy(season = season)
         }
 
         private fun Season.fill(): Season.Full {

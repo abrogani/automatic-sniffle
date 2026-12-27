@@ -111,6 +111,23 @@ class MappingTest {
     }
 
     @Test
+    fun `fallback searches for the plain title and the right season`() {
+        val season = Season.Full("s1", 1, true, episodes = listOf(Episode("e3", 3, 1, true)))
+        val source = Show(id = "x", title = "True Beauty Season 2 [Hindi]", providerId = "p", posterImage = null,
+            releaseDate = 2021.toReleaseDate(), seasons = listOf(season), totalEpisodes = 1, totalSeasons = 1)
+        val (media, episode) = CloudStreamCrossMatchApi.toFallback(source, season.episodes.first(), "p")
+        assertEquals("True Beauty", media.title)
+        assertNull(media.releaseDate)
+        assertEquals(2 to 3, episode!!.season to episode.number)
+
+        val movie = Movie(id = "m", title = "Jawan (2023) [Hindi]", providerId = "p", posterImage = null)
+        val (wanted, none) = CloudStreamCrossMatchApi.toFallback(movie, null, "p")
+        assertEquals("Jawan", wanted.title)
+        assertEquals(2023, wanted.releaseDate?.toYear())
+        assertNull(none)
+    }
+
+    @Test
     fun `finds episodes by season, season page and absolute number`() = runTest {
         val media = show(full(1, 12), full(2, 12))
         val wanted = Episode("e", 3, 2, true)

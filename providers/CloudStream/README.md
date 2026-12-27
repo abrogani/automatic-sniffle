@@ -38,6 +38,8 @@ Popups can only appear on that page, not while browsing. The plugin is reloaded 
   first time; if one is a series, all of that plugin's "movies" open as series. Saved per plugin version.
 - **Cross-match:** `getByFuzzy` never searches. It returns the title with every season filled in, because the host drops
   the episode otherwise. `getLinks` does the searching: six plugins at a time, 60 s at most, 15 s after the first stream.
+- **Fallback:** if a title's own plugin gives no stream, or was turned off or removed, every other enabled plugin is asked
+  the same way. Tags, years and "Season 2" are taken out of the title first.
 - **Matching:** same normalized title and a year within 1. Longer or shorter titles need a matching year or IMDb/TMDB id.
 - **Updates:** a new version that fails to load is rolled back and skipped until the next one.
 - **Not supported:** DRM streams (skipped), `http://` streams (sent, but the host blocks cleartext), posters that need

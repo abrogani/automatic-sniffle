@@ -14,6 +14,8 @@ internal class WantedTitle(
 }
 
 internal object TitleMatcher {
+    class PluginTitle(val name: String, val year: Int?, val season: Int?)
+
     class Match(val score: Int, val season: Int?, val needsProof: Boolean)
 
     private class Parsed(
@@ -30,6 +32,11 @@ internal object TitleMatcher {
     private val MARKS = Regex("\\p{Mn}+")
     private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
     private val SEASON = Regex("^(.+?) (?:season|series|s)\\s?0*(\\d{1,2})$|^(.+?) (\\d{1,2})(?:st|nd|rd|th) season$")
+    private val SPACES = Regex("\\s+")
+    private val TITLE_SEASON = Regex(
+        "^(.+?)[\\s:,-]+(?:season|series|s)\\s?0*(\\d{1,2})$|^(.+?)[\\s:,-]+(\\d{1,2})(?:st|nd|rd|th) season$",
+        RegexOption.IGNORE_CASE,
+    )
     private val NOISE = setOf(
         "dub", "dubbed", "sub", "subbed", "uncut", "hindi", "tamil", "telugu", "english", "multi", "audio", "dual",
         "full", "movie", "online", "watch", "free", "hd", "480p", "720p", "1080p", "2160p", "4k", "bluray", "webrip",
@@ -41,6 +48,18 @@ internal object TitleMatcher {
         .replace(Regex("['’`]"), "")
         .replace(NOT_WORD, " ")
         .trim()
+
+    fun clean(title: String): PluginTitle {
+        val plain = title.replace(BRACKETS, " ").replace(SPACES, " ").trim().ifEmpty { title.trim() }
+        val words = plain.split(" ").dropLastWhile { it.lowercase() in NOISE }.joinToString(" ").ifEmpty { plain }
+        val groups = TITLE_SEASON.find(words)?.groupValues
+
+        return PluginTitle(
+            name = groups?.let { it[1].ifEmpty { it[3] } }?.trimEnd(' ', ':', '-', ',') ?: words,
+            year = BRACKET_YEAR.find(title)?.groupValues?.get(1)?.toInt(),
+            season = groups?.let { it[2].ifEmpty { it[4] } }?.toInt(),
+        )
+    }
 
     fun match(wanted: WantedTitle, name: String, knownYear: Int?): Match? {
         val parsed = parse(name)

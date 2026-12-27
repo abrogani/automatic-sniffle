@@ -67,6 +67,26 @@ class LinkCollectorTest {
         assertEquals(1, result.failures.size)
     }
 
+    private suspend fun TestScope.withFallback(first: LinkTask, vararg others: LinkTask): Pair<List<String>, Int> {
+        val links = mutableListOf<MediaLink>()
+        var asked = 0
+        LinkCollector(backgroundScope).collect(first, { asked++; others.toList() }) { links += it }
+        return links.map { it.url } to asked
+    }
+
+    @Test
+    fun `other plugins are asked only when the first has no stream`() = runTest {
+        val other: LinkTask = { emit -> emit(stream("other")) }
+
+        assertEquals(listOf("own") to 0, withFallback({ emit -> emit(stream("own")) }, other))
+        assertEquals(listOf("other") to 1, withFallback({ }, other))
+        assertEquals(listOf("other") to 1, withFallback({ throw IllegalStateException("plugin removed") }, other))
+        assertEquals(
+            listOf("sub", "other") to 1,
+            withFallback({ emit -> emit(Subtitle(language = "en", url = "sub")) }, other),
+        )
+    }
+
     @Test
     fun `no tasks finishes at once`() = runTest {
         val (links, _) = collect()
