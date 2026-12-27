@@ -38,12 +38,12 @@ internal class PluginCaller(
         return PluginApi(store.plugins().first { it.key == plugin }, api)
     }
 
-    suspend fun <T> call(target: PluginApi, timeoutMs: Long, block: suspend (MainAPI) -> T): T {
+    suspend fun <T> call(target: PluginApi, timeoutMs: Long, report: Boolean = true, block: suspend (MainAPI) -> T): T {
         val work = scope.async { block(target.api) }
 
         try {
             val result = withTimeout(timeoutMs) { work.await() }
-            store.setError(target.plugin.key, null)
+            if (report) store.setError(target.plugin.key, null)
             return result
         } catch (e: Throwable) {
             currentCoroutineContext().ensureActive()
@@ -52,7 +52,7 @@ internal class PluginCaller(
                 is CancellationException -> IOException("${target.api.name} stopped unexpectedly", e)
                 else -> IOException("${target.api.name}: ${e.message ?: e.javaClass.simpleName}", e)
             }
-            store.setError(target.plugin.key, describe(e, failure))
+            if (report) store.setError(target.plugin.key, describe(e, failure))
             throw failure
         } finally {
             work.cancel()
@@ -61,10 +61,15 @@ internal class PluginCaller(
 
     private fun describe(cause: Throwable, failure: Throwable): String {
         val text = generateSequence(cause) { it.cause }.take(5).joinToString(" ") { "${it.javaClass.name} ${it.message}" }
-        return if (SITE_CHECK.containsMatchIn(text)) "Needs a site check: ${cause.message}" else failure.message.orEmpty()
+        return when {
+            LOGIN.containsMatchIn(text) -> "Needs a login: ${cause.message}"
+            SITE_CHECK.containsMatchIn(text) -> "Needs a site check: ${cause.message}"
+            else -> failure.message.orEmpty()
+        }
     }
 
     private companion object {
-        val SITE_CHECK = Regex("cloudflare|captcha|turnstile|log ?in|\\b403\\b", RegexOption.IGNORE_CASE)
+        val LOGIN = Regex("logged in|log in|\\blogin\\b", RegexOption.IGNORE_CASE)
+        val SITE_CHECK = Regex("cloudflare|captcha|turnstile|\\b403\\b", RegexOption.IGNORE_CASE)
     }
 }

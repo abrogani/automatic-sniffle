@@ -18,7 +18,7 @@ import com.lagradost.cloudstream3.newEpisode
 
 internal class Cs3MetadataApi(
     private val caller: PluginCaller,
-    private val types: KnownTypes,
+    private val types: TypeResolver,
     private val providerId: String,
 ) : MediaMetadataProviderApi {
     override suspend fun getMovie(media: PartialMedia): Movie {
@@ -27,13 +27,12 @@ internal class Cs3MetadataApi(
         val data = response.movieData()
 
         if (data == null) {
-            types[ref] = MediaType.SHOW
+            types.learn(caller.api(ref), ref.url, MediaType.SHOW)
             throw IllegalStateException(
                 "${ref.api} listed \"${media.title}\" as a movie, but it's a series. Search for it again to open it."
             )
         }
 
-        types[ref] = MediaType.MOVIE
         return response.toMovie(ref, providerId, data)
     }
 
@@ -51,7 +50,6 @@ internal class Cs3MetadataApi(
                 NumberedEpisode(1, 1, episode, listOf(data))
             }
 
-        types[ref] = MediaType.SHOW
         return response.toShow(ref, providerId, episodes)
     }
 

@@ -9,3 +9,4 @@
 | Stremio | 🟢 OK |
 | StreamPlay | 🟢 OK |
 | ServeTorr | 🔵 BETA |
+| Cs3 | 🔵 BETA |

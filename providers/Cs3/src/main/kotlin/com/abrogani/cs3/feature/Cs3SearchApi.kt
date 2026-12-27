@@ -1,7 +1,6 @@
 package com.abrogani.cs3.feature
 
 import com.abrogani.cs3.repo.InstalledPlugin
-import com.abrogani.cs3.util.MediaRef
 import com.abrogani.cs3.util.toPartialMedia
 import com.flixclusive.core.util.coroutines.mapAsync
 import com.flixclusive.core.util.log.warnLog
@@ -15,7 +14,7 @@ import kotlinx.coroutines.CancellationException
 
 internal class Cs3SearchApi(
     private val caller: PluginCaller,
-    private val types: KnownTypes,
+    private val types: TypeResolver,
     private val providerId: String,
 ) : SearchProviderApi {
     private class Option(val key: String?, private val name: String) {
@@ -79,10 +78,9 @@ internal class Cs3SearchApi(
 
     private suspend fun search(target: PluginApi, query: String, page: Int): Page = try {
         val response = caller.call(target, TIMEOUT_MS) { it.search(query, page) }
-        val items = response?.items.orEmpty().map { item ->
-            val known = types[MediaRef(target.plugin.key, target.api.name, item.url)]
-            item.toPartialMedia(target.plugin.key, target.api.name, providerId, known)
-        }
+        val found = response?.items.orEmpty()
+        val typeOf = types.resolve(target, found)
+        val items = found.map { it.toPartialMedia(target.plugin.key, target.api.name, providerId, typeOf(it)) }
 
         Page(target, items, response?.hasNext == true && items.isNotEmpty(), null)
     } catch (e: CancellationException) {

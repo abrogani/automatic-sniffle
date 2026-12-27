@@ -62,6 +62,9 @@ internal class PluginFiles(
     fun delete(key: String) {
         file(key).forceDelete()
         previous(key).forceDelete()
+        File(directory, "oat").walkBottomUp()
+            .filter { it.isFile && it.name.startsWith("$key.") }
+            .forEach { it.delete() }
     }
 
     fun manifest(file: File): PluginManifest = ZipFile(file).use { zip ->

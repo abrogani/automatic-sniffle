@@ -6,6 +6,7 @@ import com.abrogani.cs3.util.movieData
 import com.abrogani.cs3.util.numberedEpisodes
 import com.abrogani.cs3.util.toYear
 import com.abrogani.cs3.util.year
+import com.flixclusive.core.util.log.infoLog
 import com.flixclusive.model.media.MediaMetadata
 import com.flixclusive.model.media.Show
 import com.flixclusive.model.media.common.MediaIdSource
@@ -42,6 +43,7 @@ internal class MediaFinder {
             if (!accepts(response, media, candidate.match)) continue
 
             val data = data(response, media, episode, candidate.match.season) ?: continue
+            infoLog("[Cs3] ${api.name} matched ${media.title} to ${response.name} (${response.year})")
             cache[key] = Found(candidate.url, candidate.match.season)
             return data
         }
@@ -79,6 +81,9 @@ internal class MediaFinder {
             val wanted = if (episode == null) MOVIE_TYPES else SHOW_TYPES
             return runCatching { api.supportedTypes.any { it in wanted } }.getOrDefault(false)
         }
+
+        fun supportsShows(api: MainAPI): Boolean =
+            runCatching { api.supportedTypes.any { it in SHOW_TYPES - TvType.Documentary - TvType.Others } }.getOrDefault(false)
 
         fun accepts(response: LoadResponse, media: MediaMetadata, match: TitleMatcher.Match): Boolean {
             val ids = response.externalIds()

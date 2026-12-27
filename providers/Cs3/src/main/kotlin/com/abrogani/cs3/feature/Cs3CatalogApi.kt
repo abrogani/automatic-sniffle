@@ -1,6 +1,5 @@
 package com.abrogani.cs3.feature
 
-import com.abrogani.cs3.util.MediaRef
 import com.abrogani.cs3.util.toPartialMedia
 import com.flixclusive.model.media.PartialMedia
 import com.flixclusive.model.media.common.PaginatedMedia
@@ -18,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 internal class Cs3CatalogApi(
     private val caller: PluginCaller,
-    private val types: KnownTypes,
+    private val types: TypeResolver,
     private val providerId: String,
 ) : CatalogProviderApi {
     private val sequential = ConcurrentHashMap<MainAPI, Mutex>()
@@ -47,10 +46,9 @@ internal class Cs3CatalogApi(
             }
         }
 
-        val items = response?.items.orEmpty().flatMap { it.list }.map { item ->
-            val known = types[MediaRef(row.plugin, target.api.name, item.url)]
-            item.toPartialMedia(row.plugin, target.api.name, providerId, known)
-        }
+        val found = response?.items.orEmpty().flatMap { it.list }
+        val typeOf = types.resolve(target, found)
+        val items = found.map { it.toPartialMedia(row.plugin, target.api.name, providerId, typeOf(it)) }
 
         return PaginatedMedia(
             page = page,

@@ -11,9 +11,9 @@ import com.abrogani.cs3.feature.Cs3CrossMatchApi
 import com.abrogani.cs3.feature.Cs3MediaLinkApi
 import com.abrogani.cs3.feature.Cs3MetadataApi
 import com.abrogani.cs3.feature.Cs3SearchApi
-import com.abrogani.cs3.feature.KnownTypes
 import com.abrogani.cs3.feature.LinkCollector
 import com.abrogani.cs3.feature.PluginCaller
+import com.abrogani.cs3.feature.TypeResolver
 import com.abrogani.cs3.repo.PluginFiles
 import com.abrogani.cs3.repo.PluginStore
 import com.abrogani.cs3.repo.RepoClient
@@ -43,8 +43,6 @@ import java.io.File
 @FlixclusiveProvider
 class Cs3 : ProviderPlugin() {
     private val scope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
-
-    private val types by lazy { KnownTypes() }
 
     @Volatile
     private var parts: Parts? = null
@@ -105,6 +103,7 @@ class Cs3 : ProviderPlugin() {
         private val files = PluginFiles(client, File(context.filesDir, "cs3"))
         val store = PluginStore(settings, RepoClient(client), files, PluginHost(files))
         private val caller = PluginCaller(context, store, scope)
+        private val types = TypeResolver(settings, caller)
         val catalog = Cs3CatalogApi(caller, types, id)
         val search = Cs3SearchApi(caller, types, id)
         val metadata = Cs3MetadataApi(caller, types, id)
