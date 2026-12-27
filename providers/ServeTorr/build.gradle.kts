@@ -21,14 +21,14 @@ flxProvider {
 
     changelog =
         """
-        # v0.0.5
+        # v0.0.6
 
-        - Torrent engine updated to v9.
+        - Torrent engine updated to v10.
         """.trimIndent()
 
     versionMajor = 0
     versionMinor = 0
-    versionPatch = 5
+    versionPatch = 6
     versionBuild = 0
 
     iconUrl = "https://i.imgur.com/8DkFv24.png"
