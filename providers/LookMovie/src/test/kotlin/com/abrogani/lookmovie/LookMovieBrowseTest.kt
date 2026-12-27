@@ -8,6 +8,7 @@ import com.flixclusive.model.media.common.MediaIdSource
 import com.flixclusive.model.media.common.MediaType
 import com.flixclusive.model.media.common.tv.Season
 import com.flixclusive.provider.filter.Filter
+import com.flixclusive.provider.filter.FilterList
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import strikt.api.expectThat
@@ -95,18 +96,22 @@ class LookMovieBrowseTest {
     fun `searches are sorted by top imdb unless changed`() = runTest {
         site.answer("/v2/movies/search", """{"items":[],"_meta":{"pageCount":0}}""")
         val api = LookMovieSearchApi(site.client, PROVIDER_ID)
-        val sort = api.filters.flatten().filterIsInstance<Filter.Select<*>>().first { it.name == "Sort by" }
+        val sort = api.filters.flatten().filterIsInstance<Filter.Sort<*>>().single()
 
         api.search("it", 1)
-        api.search("it", 1, api.filters)
-        sort.options.indices.forEach {
-            sort.state = it
-            api.search("it", 1, api.filters)
+        api.search("it", 1, FilterList())
+        sort.options.indices.forEach { index ->
+            listOf(false, true).forEach { ascending ->
+                sort.state = Filter.Sort.Selection(index, ascending)
+                api.search("it", 1, api.filters)
+            }
         }
 
-        expectThat(sort.options.first()).isEqualTo("Top IMDb")
-        expectThat(site.requests.map { it.url.queryParameter("sort") })
-            .containsExactly("-rating", "-rating", "-rating", null, "-year", "year", "title", "-title", "rating")
+        expectThat(sort.options.map { it.toString() })
+            .containsExactly("IMDb Rating", "Year", "Title", "Best Match")
+        expectThat(site.requests.map { it.url.queryParameter("sort") }).containsExactly(
+            "-rating", "-rating", "-rating", "rating", "-year", "year", "-title", "title", null, null
+        )
     }
 
     @Test

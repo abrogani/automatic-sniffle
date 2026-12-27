@@ -18,16 +18,17 @@ private const val TYPE_SHOWS_INDEX = 1
 private const val SORT_FILTER_NAME = "Sort by"
 private const val PAGE_SIZE = 30
 
-/** The site's own sort options for a search. Best Match is what the API does without a sort. */
-private enum class SortOption(val label: String, val value: String?) {
-    TopImdb("Top IMDb", "-rating"),
-    BestMatch("Best Match", null),
-    NewestFirst("Newest First", "-year"),
-    OldestFirst("Oldest First", "year"),
-    TitleAscending("A-Z", "title"),
-    TitleDescending("Z-A", "-title"),
-    BottomImdb("Bottom IMDb", "rating"),
+/** [key] is null for the API's own order, which has no direction. */
+private enum class SortOption(val label: String, val key: String?) {
+    Rating("IMDb Rating", "rating"),
+    Year("Year", "year"),
+    Title("Title", "title"),
+    BestMatch("Best Match", null);
+
+    override fun toString() = label
 }
+
+private val DEFAULT_SORT = Filter.Sort.Selection(index = SortOption.Rating.ordinal, ascending = false)
 
 internal class LookMovieSearchApi(
     private val client: LookMovieClient,
@@ -44,10 +45,10 @@ internal class LookMovieSearchApi(
         ),
         FilterGroup(
             name = SORT_FILTER_NAME,
-            Filter.Select(
+            Filter.Sort(
                 name = SORT_FILTER_NAME,
-                options = SortOption.entries.map { it.label },
-                state = SortOption.TopImdb.ordinal
+                options = SortOption.entries,
+                state = DEFAULT_SORT
             )
         )
     )
@@ -57,16 +58,24 @@ internal class LookMovieSearchApi(
         page: Int,
         filters: FilterList,
     ): PaginatedMedia<PartialMedia> {
-        val type = if (filters.selected(TYPE_FILTER_NAME) == TYPE_SHOWS_INDEX) MediaType.SHOW else MediaType.MOVIE
-        val sort = filters.selected(SORT_FILTER_NAME)?.let(SortOption.entries::getOrNull) ?: SortOption.TopImdb
+        val allFilters = filters.flatten()
+        val selectedType = allFilters
+            .filterIsInstance<Filter.Select<*>>()
+            .firstOrNull { it.name == TYPE_FILTER_NAME }
+            ?.state
+        val selectedSort = allFilters
+            .filterIsInstance<Filter.Sort<*>>()
+            .firstOrNull { it.name == SORT_FILTER_NAME }
+            ?.state
+            ?: DEFAULT_SORT
 
-        return find(query, type, page, sort = sort.value).toPaginatedMedia(page, providerId, type)
+        val type = if (selectedType == TYPE_SHOWS_INDEX) MediaType.SHOW else MediaType.MOVIE
+
+        return find(query, type, page, sort = selectedSort.toSortParam()).toPaginatedMedia(page, providerId, type)
     }
 
-    private fun FilterList.selected(name: String): Int? = flatten()
-        .filterIsInstance<Filter.Select<*>>()
-        .firstOrNull { it.name == name }
-        ?.state
+    private fun Filter.Sort.Selection.toSortParam(): String? =
+        SortOption.entries.getOrNull(index)?.key?.let { if (ascending) it else "-$it" }
 
     /** Results are ordered by best match unless a [sort] is given. */
     suspend fun find(
