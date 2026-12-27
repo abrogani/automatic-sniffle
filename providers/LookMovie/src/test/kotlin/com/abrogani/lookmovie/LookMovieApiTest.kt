@@ -2,10 +2,13 @@ package com.abrogani.lookmovie
 
 import com.abrogani.lookmovie.api.LookMovieCatalogApi
 import com.abrogani.lookmovie.api.LookMovieClient
+import com.abrogani.lookmovie.api.LookMovieCrossMatchApi
 import com.abrogani.lookmovie.api.LookMovieMediaLinkApi
 import com.abrogani.lookmovie.api.LookMovieMetadataApi
 import com.abrogani.lookmovie.api.LookMoviePlayRegistrar
 import com.abrogani.lookmovie.api.LookMovieSearchApi
+import com.flixclusive.model.media.PartialMedia
+import com.flixclusive.model.media.Show
 import com.flixclusive.model.media.common.MediaIdSource
 import com.flixclusive.model.media.common.MediaType
 import com.flixclusive.model.provider.link.MediaLink
@@ -53,5 +56,25 @@ class LookMovieApiTest {
             .getLinks(show, show.getEpisode(1, 1)) { links += it }
 
         expectThat(links.filterIsInstance<Stream>()).isNotEmpty()
+    }
+
+    @Test
+    fun `remakes are told apart by imdb id`() = runTest {
+        val api = LookMovieCrossMatchApi(searchApi, metadataApi, PROVIDER_ID)
+        fun source(type: MediaType, title: String, imdbId: String) = PartialMedia(
+            type = type,
+            id = imdbId,
+            title = title,
+            providerId = "other",
+            posterImage = null,
+            externalIds = mapOf(MediaIdSource.IMDB to imdbId),
+        )
+
+        val it2017 = api.getByFuzzy(source(MediaType.MOVIE, "It", "tt1396484"))
+        val office2001 = api.getByFuzzy(source(MediaType.SHOW, "The Office", "tt0290978"))
+
+        expectThat(it2017?.id).isEqualTo("1396484-it-2017")
+        expectThat(office2001?.id).isEqualTo("0290978-the-office-2001")
+        expectThat((office2001 as Show).seasons).isNotEmpty()
     }
 }
