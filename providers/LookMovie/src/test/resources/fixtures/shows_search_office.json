@@ -1,0 +1,437 @@
+{
+ "items": [
+  {
+   "id": 101,
+   "title": "The Office",
+   "description": "The everyday lives of office employees in the Scranton, Pennsylvania branch of the fictional Dunder Mifflin Paper Company.",
+   "year": 2005,
+   "first_air_date": "2005-03-24 00:00:00",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/e1d7f93029cae855a720e0af35d27702.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/e1d7f93029cae855a720e0af35d27702.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/e1d7f93029cae855a720e0af35d27702.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/e1d7f93029cae855a720e0af35d27702.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/e1d7f93029cae855a720e0af35d27702.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/e1d7f93029cae855a720e0af35d27702.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/f596c2052ff5b67850b14bf6554347b1.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/f596c2052ff5b67850b14bf6554347b1.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/f596c2052ff5b67850b14bf6554347b1.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=101",
+   "original_lang": "en",
+   "country": "US",
+   "imdb_id": "tt0386676",
+   "imdb_rating": 9,
+   "created_at": "2022-06-20 13:59:21",
+   "updated_at": "2026-08-12 02:20:14",
+   "duration": null,
+   "homepage": "https://www.nbc.com/the-office",
+   "youtube": "-C2z-nshFts",
+   "slug": "0386676-the-office-2005",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": 35,
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2026-08-12 02:20:14",
+   "latest_episode_number": "26",
+   "latest_season_number": "9",
+   "latest_episode_id": "105911",
+   "latest_episode_air_date": "2018-01-01",
+   "resource_type": "show"
+  },
+  {
+   "id": 719,
+   "title": "The Office",
+   "description": "Nightmare boss. Tedious colleagues. Pointless tasks. Welcome to Wernham Hogg. Fancy a tea break with David Brent? Classic comedy from the archive.",
+   "year": 2001,
+   "first_air_date": "2001-07-09 00:00:00",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/c488b78fdaa03818be1b9725b79e1294.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/c488b78fdaa03818be1b9725b79e1294.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/c488b78fdaa03818be1b9725b79e1294.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/c488b78fdaa03818be1b9725b79e1294.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/c488b78fdaa03818be1b9725b79e1294.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/c488b78fdaa03818be1b9725b79e1294.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/ebee4bc005f46e0c1462f0a448c5ab0d.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/ebee4bc005f46e0c1462f0a448c5ab0d.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/ebee4bc005f46e0c1462f0a448c5ab0d.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=719",
+   "original_lang": "en",
+   "country": "GB",
+   "imdb_id": "tt0290978",
+   "imdb_rating": 8.5,
+   "created_at": "2022-06-20 13:59:21",
+   "updated_at": "2025-07-02 12:47:26",
+   "duration": null,
+   "homepage": "http://www.bbc.co.uk/programmes/b00jd68z",
+   "youtube": null,
+   "slug": "0290978-the-office-2001",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": 35,
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2025-07-02 12:47:26",
+   "latest_episode_number": "6",
+   "latest_season_number": "2",
+   "latest_episode_id": "134579",
+   "latest_episode_air_date": "2002-11-04",
+   "resource_type": "show"
+  },
+  {
+   "id": 42707,
+   "title": "The Office",
+   "description": "Hannah Howard is the managing director of Flinley Craddick. When she gets news that her branch will be shut down to work remotely, she goes into survival mode, making promises she can't keep in order to keep her \"work family\" together.",
+   "year": 2024,
+   "first_air_date": null,
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/81da78e84bdfc27c59f0bdd429ed1850.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/81da78e84bdfc27c59f0bdd429ed1850.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/81da78e84bdfc27c59f0bdd429ed1850.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/81da78e84bdfc27c59f0bdd429ed1850.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/81da78e84bdfc27c59f0bdd429ed1850.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/81da78e84bdfc27c59f0bdd429ed1850.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/77fe713e4ff1f6d6f772fdd4ed145a59.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/77fe713e4ff1f6d6f772fdd4ed145a59.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/77fe713e4ff1f6d6f772fdd4ed145a59.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=42707",
+   "original_lang": "",
+   "country": "",
+   "imdb_id": "tt10193026",
+   "imdb_rating": 4.6,
+   "created_at": "2024-10-17 19:31:17",
+   "updated_at": "2025-10-18 18:21:44",
+   "duration": null,
+   "homepage": "https://www.primevideo.com/detail/0RVW3OR1Q8EFQFALYVLLNJ422E",
+   "youtube": "MIEVoulYZM0",
+   "slug": "10193026-the-office-2024",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": "35",
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2025-10-18 18:21:44",
+   "latest_episode_number": "3",
+   "latest_season_number": "1",
+   "latest_episode_id": "292398",
+   "latest_episode_air_date": "2024-10-18",
+   "resource_type": "show"
+  },
+  {
+   "id": 45010,
+   "title": "The Office",
+   "description": "The (mis)adventures of boss Jagdeep Chaddha and his staff at the paper company Wilkins Chawla, in Delhi.",
+   "year": 2019,
+   "first_air_date": null,
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/c8dd19df8dc6cd08b4a125bfb22b1ac9.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/c8dd19df8dc6cd08b4a125bfb22b1ac9.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/c8dd19df8dc6cd08b4a125bfb22b1ac9.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/c8dd19df8dc6cd08b4a125bfb22b1ac9.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/c8dd19df8dc6cd08b4a125bfb22b1ac9.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/c8dd19df8dc6cd08b4a125bfb22b1ac9.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/93c1cdbf8a3ec57c02b6c907573d2055.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/93c1cdbf8a3ec57c02b6c907573d2055.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/93c1cdbf8a3ec57c02b6c907573d2055.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=45010",
+   "original_lang": "",
+   "country": "",
+   "imdb_id": "tt8305218",
+   "imdb_rating": 5.7,
+   "created_at": "2025-07-17 03:05:01",
+   "updated_at": "2026-01-24 03:04:44",
+   "duration": null,
+   "homepage": null,
+   "youtube": null,
+   "slug": "8305218-the-office-2019",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": "35",
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2026-01-24 03:04:44",
+   "latest_episode_number": "3",
+   "latest_season_number": "2",
+   "latest_episode_id": "332054",
+   "latest_episode_air_date": "2019-09-15",
+   "resource_type": "show"
+  },
+  {
+   "id": 47217,
+   "title": "The Office PL",
+   "description": "At a mineral water company's headquarters, its president Michal naively embraces a new owner's takeover despite employees' job concerns, showcasing office dynamics amid business changes.",
+   "year": 2021,
+   "first_air_date": null,
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/d9df7fbc2ae5c9f1f2b11b14633bc0d5.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/d9df7fbc2ae5c9f1f2b11b14633bc0d5.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/d9df7fbc2ae5c9f1f2b11b14633bc0d5.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/d9df7fbc2ae5c9f1f2b11b14633bc0d5.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/d9df7fbc2ae5c9f1f2b11b14633bc0d5.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/d9df7fbc2ae5c9f1f2b11b14633bc0d5.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/7eae4366cad924a0bf2e141fffce5e02.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/7eae4366cad924a0bf2e141fffce5e02.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/7eae4366cad924a0bf2e141fffce5e02.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=47217",
+   "original_lang": "",
+   "country": "",
+   "imdb_id": "tt15019916",
+   "imdb_rating": 7.3,
+   "created_at": "2025-11-26 13:38:36",
+   "updated_at": "2026-02-05 23:23:09",
+   "duration": null,
+   "homepage": null,
+   "youtube": null,
+   "slug": "15019916-the-office-pl-2021",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": "35",
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2026-02-05 23:23:09",
+   "latest_episode_number": "8",
+   "latest_season_number": "2",
+   "latest_episode_id": "373943",
+   "latest_episode_air_date": "2022-11-04",
+   "resource_type": "show"
+  },
+  {
+   "id": 42638,
+   "title": "The Office Movers",
+   "description": "Everett and Eric Saunders are two brothers reluctantly following in their father’s footsteps in commercial office moving. Everett, the owner of Shazam Moving, is fighting to keep his business afloat against stiff competition. Alongside his brother Eric, and a quirky crew of co-workers, Everett struggles to keep it together to land a big enough contract to be bought out by Zenithon Logistics, a moving industry giant. The Saunders brothers battle each other, their family and their crew as they face the unforgiving nature of the Toronto office moving game to make a last-ditch attempt to cash out and leave moving behind for good.",
+   "year": 2024,
+   "first_air_date": "2024-10-11 00:00:00",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/5c97e68beae03af156af0f2a2be6b850.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/5c97e68beae03af156af0f2a2be6b850.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/5c97e68beae03af156af0f2a2be6b850.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/5c97e68beae03af156af0f2a2be6b850.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/5c97e68beae03af156af0f2a2be6b850.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/5c97e68beae03af156af0f2a2be6b850.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/37a8300f4747b749bc9c0f8f754f3b8a.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/37a8300f4747b749bc9c0f8f754f3b8a.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/37a8300f4747b749bc9c0f8f754f3b8a.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=42638",
+   "original_lang": "en",
+   "country": "CA",
+   "imdb_id": "tt31187479",
+   "imdb_rating": 6.6,
+   "created_at": "2024-10-11 05:21:49",
+   "updated_at": "2026-12-11 09:55:12",
+   "duration": null,
+   "homepage": "https://www.crave.ca/en/tv-shows/the-office-movers",
+   "youtube": "9T3sm6_xZis",
+   "slug": "31187479-the-office-movers-2024",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": 35,
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2026-12-11 09:55:12",
+   "latest_episode_number": "5",
+   "latest_season_number": "3",
+   "latest_episode_id": "476373",
+   "latest_episode_air_date": "2026-12-10",
+   "resource_type": "show"
+  },
+  {
+   "id": 39050,
+   "title": "The Office: Superfan Episodes",
+   "description": "The original office with new bonus footage that was cut for run time on tv originally.",
+   "year": 2020,
+   "first_air_date": "2021-04-26 00:00:00",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/57635b8170842c41a68b96d07a86dfc3.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/57635b8170842c41a68b96d07a86dfc3.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/57635b8170842c41a68b96d07a86dfc3.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/57635b8170842c41a68b96d07a86dfc3.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/57635b8170842c41a68b96d07a86dfc3.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/57635b8170842c41a68b96d07a86dfc3.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/56cc031c14c361e0461834730fb2c51f.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/56cc031c14c361e0461834730fb2c51f.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/56cc031c14c361e0461834730fb2c51f.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=39050",
+   "original_lang": "English",
+   "country": "",
+   "imdb_id": "tt27738382",
+   "imdb_rating": 9.2,
+   "created_at": "2023-08-18 04:20:36",
+   "updated_at": "2026-01-24 03:01:06",
+   "duration": null,
+   "homepage": null,
+   "youtube": null,
+   "slug": "27738382-the-office-superfan-episodes-2020",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": "35",
+     "title": "Comedy"
+    }
+   ],
+   "in_production": 0,
+   "date_added": "2026-01-24 03:01:06",
+   "latest_episode_number": "3",
+   "latest_season_number": "4",
+   "latest_episode_id": "253976",
+   "latest_episode_air_date": "2021-12-31",
+   "resource_type": "show"
+  }
+ ],
+ "_meta": {
+  "totalCount": 7,
+  "pageCount": 1,
+  "currentPage": 1,
+  "perPage": 50
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "id": 21,
+ "title": "Breaking Bad",
+ "description": "Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drugs and crime.",
+ "year": 2008,
+ "first_air_date": "2008-01-20 00:00:00",
+ "poster": {
+  "w100": "https://lmscript.xyz/images/p/w100/512b3d5f0ecfeed95f505bff2e2ce70a.webp",
+  "w200": "https://lmscript.xyz/images/p/w200/512b3d5f0ecfeed95f505bff2e2ce70a.webp",
+  "w300": "https://lmscript.xyz/images/p/w300/512b3d5f0ecfeed95f505bff2e2ce70a.webp",
+  "w400": "https://lmscript.xyz/images/p/w400/512b3d5f0ecfeed95f505bff2e2ce70a.webp",
+  "w500": "https://lmscript.xyz/images/p/w500/512b3d5f0ecfeed95f505bff2e2ce70a.webp",
+  "w750": "https://lmscript.xyz/images/p/w750/512b3d5f0ecfeed95f505bff2e2ce70a.webp"
+ },
+ "backdrop": {
+  "w342": "https://lmscript.xyz/images/b/w342/a93fa935a097ac293a18814ce216a6b8.webp",
+  "w780": "https://lmscript.xyz/images/b/w780/a93fa935a097ac293a18814ce216a6b8.webp",
+  "w1280": "https://lmscript.xyz/images/b/w1280/a93fa935a097ac293a18814ce216a6b8.webp"
+ },
+ "logo": "",
+ "link": "https://lmscript.xyz/v2/shows/view?id=21",
+ "original_lang": "en",
+ "country": "US",
+ "imdb_id": "tt0903747",
+ "imdb_rating": 9.5,
+ "created_at": "2022-06-20 13:59:21",
+ "updated_at": "2026-03-23 10:57:13",
+ "duration": null,
+ "homepage": "https://www.sonypictures.com/tv/breakingbad",
+ "youtube": "XZ8daibM3AE",
+ "slug": "0903747-breaking-bad-2008",
+ "quality_label": "FullHD",
+ "qualities": [
+  "SD",
+  "HD",
+  "FHD"
+ ],
+ "original_title": "Original title placeholder",
+ "subtitles_languages": [
+  "English",
+  "French",
+  "Spanish",
+  "Hebrew",
+  "Dutch",
+  "Russian",
+  "Polish"
+ ],
+ "genres": [
+  {
+   "id": 18,
+   "title": "Drama"
+  },
+  {
+   "id": 80,
+   "title": "Crime"
+  }
+ ],
+ "in_production": 0,
+ "date_added": "2026-03-23 10:57:13",
+ "latest_episode_number": "16",
+ "latest_season_number": "5",
+ "latest_episode_id": "31518",
+ "latest_episode_air_date": "2013-09-29",
+ "resource_type": "show",
+ "episodes": [
+  {
+   "id": 35587,
+   "id_shows": 21,
+   "air_date": "2009-03-15",
+   "create_at": "2021-05-31 23:15:06",
+   "updated_at": "2025-07-02 12:09:44",
+   "title": "Grilled",
+   "description": "Walt and Jesse find themselves in close quarters with an unhinged Tuco. Marie and Hank comfort Skyler, who is distraught over Walt’s disappearance. Hank pays a visit to Mrs. Pinkman on some not-so-official business.",
+   "still_path": "",
+   "season": 2,
+   "episode": 2
+  },
+  {
+   "id": 35596,
+   "id_shows": 21,
+   "air_date": "2009-03-08",
+   "create_at": "2021-05-31 23:15:06",
+   "updated_at": "2025-07-02 12:09:44",
+   "title": "Seven Thirty-Seven",
+   "description": "Walt and Jesse are vividly reminded of Tuco’s volatile nature, and try to figure a way out of their business partnership. Hank attempts to mend fences between the estranged Marie and Skyler.",
+   "still_path": "",
+   "season": 2,
+   "episode": 1
+  },
+  {
+   "id": 35623,
+   "id_shows": 21,
+   "air_date": "2008-02-10",
+   "create_at": "2021-05-31 23:15:06",
+   "updated_at": "2026-03-23 10:57:10",
+   "title": "...And the Bag's in the River",
+   "description": "Walter fights with Jesse over his drug use, causing him to leave Walter alone with their captive, Krazy-8. Meanwhile, Hank has a scared straight moment with Walter Jr. after his aunt discovers he has been smoking pot. Also, Skylar is upset when Walter stays away from home.",
+   "still_path": "",
+   "season": 1,
+   "episode": 3
+  },
+  {
+   "id": 35647,
+   "id_shows": 21,
+   "air_date": "2009-03-22",
+   "create_at": "2021-05-31 23:15:06",
+   "updated_at": "2023-03-12 02:13:09",
+   "title": "Bit by a Dead Bee",
+   "description": "Walt and Jesse become short on cash when they try to cover their tracks. Meanwhile, the DEA has a lead that could them straight to Walt and Jesse.",
+   "still_path": "",
+   "season": 2,
+   "episode": 3
+  },
+  {
+   "id": 35691,
+   "id_shows": 21,
+   "air_date": "2008-01-20",
+   "create_at": "2021-05-31 23:15:06",
+   "updated_at": "2026-03-22 01:40:30",
+   "title": "Pilot",
+   "description": "When an unassuming high school chemistry teacher discovers he has a rare form of lung cancer, he decides to team up with a former student and create a top of the line crystal meth in a used RV, to provide for his family once he is gone.",
+   "still_path": "",
+   "season": 1,
+   "episode": 1
+  },
+  {
+   "id": 35701,
+   "id_shows": 21,
+   "air_date": "2008-01-27",
+   "create_at": "2021-05-31 23:15:06",
+   "updated_at": "2026-03-22 08:29:41",
+   "title": "Cat's in the Bag...",
+   "description": "Walt and Jesse attempt to tie up loose ends. The desperate situation gets more complicated with the flip of a coin. Walt's wife, Skyler, becomes suspicious of Walt's strange behavior.",
+   "still_path": "",
+   "season": 1,
+   "episode": 2
+  }
+ ],
+ "related": [
+  {
+   "id": 8155,
+   "title": "Brassic",
+   "description": "A group of working-class friends finding unconventional ways to win at life in suburban northern England. These lads have dealt, scammed, bribed and conned their way through adolescence, but now, their dealing and stealing is catching up with them and a whole load of trouble is heading their way.",
+   "year": 2019,
+   "first_air_date": "2019-08-22 00:00:00",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/543deb44fb750803379cf2570ce67550.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/543deb44fb750803379cf2570ce67550.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/543deb44fb750803379cf2570ce67550.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/543deb44fb750803379cf2570ce67550.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/543deb44fb750803379cf2570ce67550.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/543deb44fb750803379cf2570ce67550.webp"
+   },
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/632e4079752db736410e7f58d9bff1f6.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/632e4079752db736410e7f58d9bff1f6.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/632e4079752db736410e7f58d9bff1f6.webp"
+   },
+   "logo": "",
+   "link": "https://lmscript.xyz/v2/shows/view?id=8155",
+   "original_lang": "en",
+   "country": "GB",
+   "imdb_id": "tt9174582",
+   "imdb_rating": 8.4,
+   "created_at": "2022-06-20 13:59:21",
+   "updated_at": "2026-03-06 10:19:34",
+   "duration": null,
+   "homepage": "https://www.sky.com/watch/brassic",
+   "youtube": "s82i2CuESH4",
+   "slug": "9174582-brassic-2019",
+   "quality_label": "FullHD",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "genres": [
+    {
+     "id": 35,
+     "title": "Comedy"
+    },
+    {
+     "id": 18,
+     "title": "Drama"
+    },
+    {
+     "id": 80,
+     "title": "Crime"
+    }
+   ],
+   "in_production": 1,
+   "date_added": "2026-03-06 10:19:34",
+   "latest_episode_number": null,
+   "latest_season_number": null,
+   "latest_episode_id": null,
+   "latest_episode_air_date": null,
+   "resource_type": "show"
+  }
+ ],
+ "cast": [
+  {
+   "id": 5254,
+   "hero": "Walter White",
+   "photo": {
+    "w45": "https://lmscript.xyz/images/f/w45/9f6029a9ee1fb03514dee543c8186681.webp",
+    "w90": "https://lmscript.xyz/images/f/w90/9f6029a9ee1fb03514dee543c8186681.webp",
+    "w185": "https://lmscript.xyz/images/f/w185/9f6029a9ee1fb03514dee543c8186681.webp"
+   },
+   "photo_with_face": {
+    "w45": "https://lmscript.xyz/images/f/w45/9f6029a9ee1fb03514dee543c8186681.webp",
+    "w90": "https://lmscript.xyz/images/f/w90/9f6029a9ee1fb03514dee543c8186681.webp",
+    "w185": "https://lmscript.xyz/images/f/w185/9f6029a9ee1fb03514dee543c8186681.webp"
+   },
+   "role": "actor",
+   "full_name": "Bryan Cranston"
+  }
+ ]
+}

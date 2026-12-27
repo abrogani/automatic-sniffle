@@ -1,24 +1,17 @@
 package com.abrogani.lookmovie.extensions
 
-import java.text.Normalizer
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-internal fun String.removeAccents(): String =
-    Normalizer
-        .normalize(this, Normalizer.Form.NFD)
-        .replace("\\p{Mn}+".toRegex(), "")
+private const val ISO_DATE_LENGTH = 10
 
-/** The site only exposes a release year, so pin it to January 1st (UTC). */
-internal fun Int.toReleaseDate(): Long =
-    LocalDate.of(this, 1, 1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+/** Some titles only have a release year, so pin it to January 1st (UTC). */
+internal fun Int.toReleaseDate(): Long = LocalDate.of(this, 1, 1).toMillis()
 
-/** Prefixes [baseUrl] to a site-relative path. Returns null when there is no path. */
-internal fun String?.toAbsoluteUrl(baseUrl: String): String? = when {
-    isNullOrEmpty() -> null
-    startsWith("http") -> this
-    else -> baseUrl + this
-}
+/** Parses the date of `2010-07-15` and `2010-07-15 00:00:00`. Returns null when it isn't one. */
+internal fun String?.toDateMillis(): Long? =
+    this?.take(ISO_DATE_LENGTH)?.let { runCatching { LocalDate.parse(it).toMillis() }.getOrNull() }
 
-/** The id of a media is the last path segment of its link, without any query params. */
-internal fun String.toMediaId(): String = substringBefore("?").substringAfterLast("/")
+internal fun String?.orNullIfBlank(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
+
+private fun LocalDate.toMillis(): Long = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()

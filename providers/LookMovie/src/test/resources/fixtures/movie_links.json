@@ -1,0 +1,30 @@
+{
+ "streams": {
+  "1080p": "https://srv317.tateamathkoste.cfd/s4/0/29eed29bb8793616633a7ff8b806abc8/xYFXZfJGo9RkxbYW1rZePA/1798394788/storage5/movies/1762728662-1375666-inception-2010/08284729d18aef4ce87e75f682f3a0f7.mp4/index.m3u8",
+  "720p": "https://srv317.tateamathkoste.cfd/s4/0/29eed29bb8793616633a7ff8b806abc8/RZ21Okkxuz47xtxBW1jVng/1798394788/storage5/movies/1762728662-1375666-inception-2010/32fd80b791f412e24a750179e1ccf5ae.mp4/index.m3u8",
+  "480p": "https://srv317.tateamathkoste.cfd/s4/0/29eed29bb8793616633a7ff8b806abc8/yE14PZS7OWSawnGKKRVM6w/1798394788/storage5/movies/1762728662-1375666-inception-2010/de3a4ad2556837d934caf7c91f78b49c.mp4/index.m3u8",
+  "2160p": ""
+ },
+ "subtitles": [
+  {
+   "id": 843193,
+   "language": "Arabic",
+   "iso_code": "ar",
+   "source": "opensubtitles",
+   "url": "https://lmscript.xyz/captions/d7/16/80/d716801e9fe60f53eb6a8849d32fba7121fbb5edbf070c4d5bcee6094665715a.vtt"
+  },
+  {
+   "id": 843195,
+   "language": "Bosnian",
+   "iso_code": "bs",
+   "source": "opensubtitles",
+   "url": "https://lmscript.xyz/captions/d7/97/53/d7975359eb4aed2d0a79a215ef60a9ca1d20059edc3e1a0069032c2bc3519e54.vtt"
+  },
+  {
+   "id": 1,
+   "language": "Broken",
+   "iso_code": "xx",
+   "url": null
+  }
+ ]
+}

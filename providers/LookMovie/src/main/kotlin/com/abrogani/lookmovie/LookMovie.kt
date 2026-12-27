@@ -2,9 +2,12 @@ package com.abrogani.lookmovie
 
 import android.content.Context
 import com.abrogani.lookmovie.api.LookMovieCatalogApi
+import com.abrogani.lookmovie.api.LookMovieClient
 import com.abrogani.lookmovie.api.LookMovieMetadataApi
+import com.abrogani.lookmovie.api.LookMoviePlayRegistrar
 import com.abrogani.lookmovie.api.LookMovieSearchApi
 import com.abrogani.lookmovie.api.LookMovieMediaLinkApi
+import com.abrogani.lookmovie.api.webview.WebViewCaptchaGate
 import com.flixclusive.provider.FlixclusiveProvider
 import com.flixclusive.provider.ProviderPlugin
 import com.flixclusive.provider.capability.CatalogProviderApi
@@ -15,7 +18,7 @@ import okhttp3.OkHttpClient
 
 @FlixclusiveProvider
 class LookMovie : ProviderPlugin() {
-    private val client by lazy { OkHttpClient() }
+    private val client by lazy { LookMovieClient(OkHttpClient()) }
 
     // `manifest` is injected after construction, so these must stay lazy.
     private val catalogApi by lazy { LookMovieCatalogApi(client = client, providerId = id) }
@@ -32,9 +35,9 @@ class LookMovie : ProviderPlugin() {
 
     override suspend fun getMediaLinkApi(context: Context): MediaLinkProviderApi =
         mediaLinkApi ?: LookMovieMediaLinkApi(
-            context = context,
             client = client,
             metadataApi = metadataApi,
+            registrar = LookMoviePlayRegistrar(client, WebViewCaptchaGate(context)),
         ).also { mediaLinkApi = it }
 
     override suspend fun onUnload(context: Context) {
