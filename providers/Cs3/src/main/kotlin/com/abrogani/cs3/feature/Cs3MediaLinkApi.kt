@@ -54,7 +54,7 @@ internal class Cs3MediaLinkApi(
 
     private suspend fun crossMatched(media: MediaMetadata, episode: Episode?): List<LinkTask> =
         caller.apis()
-            .filter { MediaFinder.supports(it.api, episode) }
+            .filter { MediaFinder.supports(it.api, media, episode) }
             .map { target ->
                 { emit ->
                     caller.call(target, OWN_TIMEOUT_MS) {

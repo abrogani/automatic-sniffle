@@ -11,7 +11,9 @@ import com.abrogani.cs3.util.numberedEpisodes
 import com.abrogani.cs3.util.toReleaseDate
 import com.abrogani.cs3.util.toShow
 import com.abrogani.cs3.util.toYear
+import com.flixclusive.model.media.Movie
 import com.flixclusive.model.media.Show
+import com.flixclusive.model.media.common.Genre
 import com.flixclusive.model.media.common.MediaIdSource
 import com.flixclusive.model.media.common.tv.Episode
 import com.flixclusive.model.media.common.tv.Season
@@ -144,6 +146,21 @@ class MappingTest {
         assertTrue(MediaFinder.accepts(response(2020, "tt2"), media, exact))
         assertFalse(MediaFinder.accepts(response(null, "tt2"), media, exact))
         assertFalse(MediaFinder.accepts(response(2020, "tt2"), media, loose))
+    }
+
+    @Test
+    fun `asks drama plugins for movies and anime plugins only for animated ones`() {
+        fun plugin(type: TvType) = object : MainAPI() {
+            override val supportedTypes = setOf(type)
+        }
+        fun movie(genre: String) = Movie(
+            id = "1", title = "Film", providerId = "tmdb", posterImage = null, genres = listOf(Genre(genre)),
+        )
+
+        assertTrue(MediaFinder.supports(plugin(TvType.AsianDrama), movie("Drama"), null))
+        assertFalse(MediaFinder.supports(plugin(TvType.Anime), movie("Drama"), null))
+        assertTrue(MediaFinder.supports(plugin(TvType.Anime), movie("Animation"), null))
+        assertFalse(MediaFinder.supports(plugin(TvType.Live), movie("Drama"), null))
     }
 
     @Test

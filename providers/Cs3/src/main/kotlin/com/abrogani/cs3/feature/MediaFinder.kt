@@ -81,14 +81,20 @@ internal class MediaFinder {
         private val ID_SOURCES = listOf(MediaIdSource.IMDB, MediaIdSource.TMDB)
         private val MOVIE_TYPES = setOf(
             TvType.Movie, TvType.AnimeMovie, TvType.Documentary, TvType.Torrent, TvType.Video, TvType.Others,
+            TvType.AsianDrama,
         )
+        private val ANIME_TYPES = setOf(TvType.Anime, TvType.OVA)
         private val SHOW_TYPES = setOf(
             TvType.TvSeries, TvType.Anime, TvType.OVA, TvType.Cartoon, TvType.AsianDrama, TvType.Documentary,
             TvType.Others,
         )
 
-        fun supports(api: MainAPI, episode: Episode?): Boolean {
-            val wanted = if (episode == null) MOVIE_TYPES else SHOW_TYPES
+        fun supports(api: MainAPI, media: MediaMetadata, episode: Episode?): Boolean {
+            val wanted = when {
+                episode != null -> SHOW_TYPES
+                media.genres.any { it.name.contains("anim", ignoreCase = true) } -> MOVIE_TYPES + ANIME_TYPES
+                else -> MOVIE_TYPES
+            }
             return runCatching { api.supportedTypes.any { it in wanted } }.getOrDefault(false)
         }
 
