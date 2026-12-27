@@ -3,7 +3,7 @@ package com.abrogani.servetorr.engine
 import java.security.MessageDigest
 
 internal object EngineSource {
-    const val VERSION = "9"
+    const val VERSION = "10"
     const val AAR_URL = "https://github.com/abrogani/servetorr-engine/releases/download/v$VERSION/torrserver.aar"
 
     const val LIBRARY_NAME = "libgojni.so"
@@ -15,10 +15,10 @@ internal object EngineSource {
     const val SERVER_CLASS = "torrServer.TorrServer"
 
     val LIBRARY_SHA256 = linkedMapOf(
-        "arm64-v8a" to "f32ae1575b978fd72ce9d6fa4060df5d0f0b6e13811137471dece8c51d9169df",
-        "armeabi-v7a" to "c6b3f09c2e892968821dcc831c07e6de21840a5257e1c8c8597e88a44c327fc6",
-        "x86_64" to "5e1db5a407769d0cf8b593f380a528c92994d5fbdb9b685b0a2063f37c5a6d16",
-        "x86" to "9048ab966820375efc882802e35d6961a8d40e64b98ab2a9f1ae2dd8f714e5f2",
+        "arm64-v8a" to "73a2c1ea292dabb3596ddcc8b20620430b628d69d27d0ae9c4daef64622d9e40",
+        "armeabi-v7a" to "6933a90a3e52f6985f695edacfbd47ad6e76b00b85491525d82ebf172099aa58",
+        "x86_64" to "02c601cbc38ce124461473235888d6e956cc587cb7285c83c8b96842fd6169af",
+        "x86" to "44fbfea7fb7836137e839897d2afefcecfe21eb8962130ffc1022e3aaa53d416",
     )
 
     const val MAX_ARCHIVE_BYTES = 64L * 1024 * 1024
