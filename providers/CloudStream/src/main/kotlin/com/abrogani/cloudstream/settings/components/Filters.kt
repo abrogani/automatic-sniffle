@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -94,6 +95,7 @@ internal fun RepoRow(
     failed: Set<String>,
     selected: String?,
     onSelect: (Repo) -> Unit,
+    busy: Set<String>,
     onRetry: (Repo) -> Unit,
     onRemove: (Repo) -> Unit,
 ) {
@@ -104,20 +106,27 @@ internal fun RepoRow(
         items(repos, key = { it.url }) { repo ->
             val isSelected = repo.url == selected
             val hasFailed = repo.url in failed
+            val isBusy = repo.url in busy
 
             Pill(
                 selected = isSelected,
-                onClick = { if (hasFailed) onRetry(repo) else onSelect(repo) },
+                onClick = { if (isBusy) Unit else if (hasFailed) onRetry(repo) else onSelect(repo) },
                 modifier = Modifier.animateItem(),
                 description = if (hasFailed) "${repo.name} failed to load. Try again" else repo.name,
                 leading = {
-                    if (hasFailed) {
+                    if (isBusy) {
+                        CircularProgressIndicator(
+                            color = CloudStreamColors.Text,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    } else if (hasFailed) {
                         Icon(CloudStreamIcons.Warning, contentDescription = null, tint = CloudStreamColors.Alert)
                     } else {
                         RemoteIcon(repo.iconUrl, CloudStreamIcons.Github, 24.dp)
                     }
                 },
-                trailing = if (isSelected || hasFailed) {
+                trailing = if ((isSelected || hasFailed) && !isBusy) {
                     {
                         RoundButton(
                             icon = CloudStreamIcons.Close,

@@ -22,6 +22,7 @@ dependencies {
     compileOnly(libs.material)
 
     testImplementation(libs.strikt)
+    testImplementation(libs.datastore)
     testImplementation(libs.androidx.appcompat)
 
     androidTestImplementation(libs.androidx.appcompat)

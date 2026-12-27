@@ -44,6 +44,7 @@ internal data class PluginItem(
     val installed: InstalledPlugin?,
     val update: RemotePlugin?,
     val error: String?,
+    val notice: String?,
     val busy: Boolean,
     val hasSettings: Boolean,
 ) {
@@ -90,11 +91,11 @@ internal fun PluginRow(
                 size = 48.dp,
                 enabled = installed?.enabled != false,
             )
-            if (item.error != null || item.remote.isDown) {
+            (item.error ?: item.notice)?.let { problem ->
                 Icon(
                     imageVector = CloudStreamIcons.Warning,
-                    contentDescription = if (item.error != null) "Needs attention" else "Down",
-                    tint = CloudStreamColors.Alert,
+                    contentDescription = problem,
+                    tint = if (item.error != null) CloudStreamColors.Alert else CloudStreamColors.Warning,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .offset(x = 6.dp, y = 6.dp)

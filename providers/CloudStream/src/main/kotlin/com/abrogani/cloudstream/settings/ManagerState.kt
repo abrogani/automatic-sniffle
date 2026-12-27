@@ -12,10 +12,12 @@ import com.abrogani.cloudstream.repo.InstalledPlugin
 import com.abrogani.cloudstream.repo.PluginStore
 import com.abrogani.cloudstream.repo.RemotePlugin
 import com.abrogani.cloudstream.repo.Repo
+import com.abrogani.cloudstream.repo.RepoClient
 import com.flixclusive.core.util.android.showToast
 import com.flixclusive.core.util.log.errorLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 @Stable
@@ -25,25 +27,27 @@ internal class ManagerState(
     private val scope: CoroutineScope,
     private val providerScope: CoroutineScope,
 ) {
-    val listings = mutableStateMapOf<String, List<RemotePlugin>>()
+    val listings = mutableStateMapOf<String, RepoClient.Listing>()
     val listingErrors = mutableStateMapOf<String, String>()
     val busy = mutableStateMapOf<String, Boolean>()
     val withSettings = mutableStateMapOf<String, Boolean>()
     var addingRepo by mutableStateOf(false)
         private set
 
-    fun loadListings(repos: List<Repo>) = repos
+    fun loadListings(repos: List<Repo>, onFailed: (String) -> Unit = {}) = repos
         .filter { it.url !in listings }
         .forEach { repo ->
             scope.launch {
                 runCatching { store.listing(repo.url) }
                     .onSuccess {
-                        listings[repo.url] = it.plugins
+                        listings[repo.url] = it
                         listingErrors.remove(repo.url)
                     }
                     .onFailure {
                         if (it is CancellationException) throw it
-                        listingErrors[repo.url] = it.message ?: "Could not load this repository"
+                        val message = it.message ?: "No answer"
+                        listingErrors[repo.url] = message
+                        onFailed(message)
                     }
             }
         }
@@ -59,12 +63,24 @@ internal class ManagerState(
     fun retry(repo: Repo) {
         listings.remove(repo.url)
         listingErrors.remove(repo.url)
-        loadListings(listOf(repo))
+        loadListings(listOf(repo)) { context.showToast("Could not load ${repo.name}: $it") }
     }
 
-    fun updateFor(plugin: InstalledPlugin): RemotePlugin? = listings[plugin.repoUrl]
+    fun updateFor(plugin: InstalledPlugin): RemotePlugin? = listings[plugin.repoUrl]?.plugins
         ?.firstOrNull { it.internalName == plugin.remote.internalName }
         ?.takeIf { it.version > plugin.version && !it.isDown }
+
+    fun noticeFor(plugin: InstalledPlugin, hasRepo: Boolean): String? {
+        if (!hasRepo) return "Its repository was removed, so it won't get updates."
+
+        val listing = listings[plugin.repoUrl] ?: return null
+        val listed = listing.plugins.firstOrNull { it.internalName == plugin.remote.internalName }
+        return when {
+            listed == null && listing.isComplete -> "Its repository no longer has it, so it won't get updates."
+            listed?.isDown == true -> DOWN
+            else -> null
+        }
+    }
 
     fun addRepo(input: String, onAdded: () -> Unit) {
         addingRepo = true
@@ -77,11 +93,10 @@ internal class ManagerState(
         }
     }
 
-    fun removeRepo(repo: Repo) = scope.launch {
-        attempt("Could not remove ${repo.name}") {
-            store.removeRepo(repo)
-            listings.remove(repo.url)
-        }
+    fun removeRepo(repo: Repo) = working(repo.url, "Could not remove ${repo.name}") {
+        store.removeRepo(repo)
+        listings.remove(repo.url)
+        listingErrors.remove(repo.url)
     }
 
     fun install(repo: Repo, remote: RemotePlugin) = working(remote.url, "Could not install ${remote.name}") {
@@ -91,7 +106,8 @@ internal class ManagerState(
     fun update(plugin: InstalledPlugin, remote: RemotePlugin) =
         working(plugin.key, "Could not update ${plugin.name}") {
             when (store.update(context, plugin, remote)) {
-                PluginStore.UpdateResult.Updated -> Unit
+                PluginStore.UpdateResult.Updated -> withSettings.remove(plugin.key)
+                PluginStore.UpdateResult.Skipped -> Unit
                 PluginStore.UpdateResult.RolledBack ->
                     context.showToast("The new ${plugin.name} doesn't work here, so the old one was kept")
             }
@@ -101,11 +117,11 @@ internal class ManagerState(
         store.remove(plugin.key)
     }
 
-    fun setEnabled(plugin: InstalledPlugin, enabled: Boolean) = scope.launch {
+    fun setEnabled(plugin: InstalledPlugin, enabled: Boolean) = providerScope.launch {
         store.setEnabled(plugin.key, enabled)
     }
 
-    fun setShowOnHome(plugin: InstalledPlugin, show: Boolean) = scope.launch {
+    fun setShowOnHome(plugin: InstalledPlugin, show: Boolean) = providerScope.launch {
         store.setShowOnHome(plugin.key, show)
     }
 
@@ -129,23 +145,18 @@ internal class ManagerState(
         }
 
     private fun reload(plugin: InstalledPlugin) {
-        providerScope.launch {
-            runCatching { store.host.reload(context, plugin.key) }
-                .onSuccess { store.setError(plugin.key, null) }
-                .onFailure {
-                    if (it is CancellationException) throw it
-                    errorLog(it)
-                    store.setError(plugin.key, "Could not be loaded: ${it.message}")
-                }
-        }
+        providerScope.launch { store.reload(context, plugin.key) }
     }
 
     private fun working(key: String, failure: String, block: suspend () -> Unit) {
         if (busy[key] == true) return
         busy[key] = true
-        scope.launch {
-            attempt(failure, block)
-            busy.remove(key)
+        providerScope.launch(Dispatchers.Main) {
+            try {
+                attempt(failure, block)
+            } finally {
+                busy.remove(key)
+            }
         }
     }
 
@@ -158,5 +169,9 @@ internal class ManagerState(
             errorLog(e)
             context.showToast("$failure: ${e.message}")
         }
+    }
+
+    companion object {
+        const val DOWN = "Its author marked it as down."
     }
 }

@@ -14,9 +14,10 @@ import java.util.concurrent.TimeUnit
 internal class RepoClient(client: OkHttpClient) {
     private val client = client.newBuilder()
         .callTimeout(30, TimeUnit.SECONDS)
+        .followSslRedirects(false)
         .build()
 
-    class Listing(val repo: Repo, val plugins: List<RemotePlugin>)
+    class Listing(val repo: Repo, val plugins: List<RemotePlugin>, val isComplete: Boolean = true)
 
     suspend fun fetch(input: String): Listing = withIOContext {
         val url = resolve(input)
@@ -39,6 +40,7 @@ internal class RepoClient(client: OkHttpClient) {
         Listing(
             repo = Repo(url = url, name = manifest.name, description = manifest.description, iconUrl = manifest.iconUrl),
             plugins = lists.flatMap { it.getOrDefault(emptyList()) }.distinctBy { it.internalName },
+            isComplete = lists.all { it.isSuccess },
         )
     }
 
@@ -81,7 +83,7 @@ internal class RepoClient(client: OkHttpClient) {
 
             return root
                 .mapNotNull { runCatching { json.decodeFromJsonElement<RemotePlugin>(it) }.getOrNull() }
-                .filter { it.url.startsWith("https://") }
+                .filter { it.url.startsWith("https://") && it.internalName.isNotBlank() }
                 .groupBy { it.internalName }
                 .map { (_, versions) -> versions.maxBy { it.version } }
         }

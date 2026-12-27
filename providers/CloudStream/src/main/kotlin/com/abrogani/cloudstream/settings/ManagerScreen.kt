@@ -169,13 +169,18 @@ private fun Library(
     val context = LocalContext.current
     var query by rememberSaveable { mutableStateOf("") }
     var shelf by rememberSaveable { mutableStateOf<Shelf?>(null) }
-    var kind by rememberSaveable { mutableStateOf<MediaKind?>(null) }
-    var language by rememberSaveable { mutableStateOf<String?>(null) }
-    var repoUrl by rememberSaveable { mutableStateOf<String?>(null) }
+    var chosenKind by rememberSaveable { mutableStateOf<MediaKind?>(null) }
+    var chosenLanguage by rememberSaveable { mutableStateOf<String?>(null) }
+    var chosenRepo by rememberSaveable { mutableStateOf<String?>(null) }
     var choosingLanguage by rememberSaveable { mutableStateOf(false) }
     val first = remember { items.filter { it.installed != null }.map { it.key }.toSet() }
 
-    val inRepo = items.filter { repoUrl == null || it.repo?.url == repoUrl }
+    val repoUrl = chosenRepo?.takeIf { url -> repos.any { it.url == url } }
+    val inRepo = if (repoUrl == null) items.distinctBy { it.remote.url } else items.filter { it.repo?.url == repoUrl }
+    val kinds = MediaKind.of(inRepo.flatMap { it.remote.types })
+    val languages = inRepo.mapNotNull { it.remote.language }.distinct().sorted()
+    val kind = chosenKind?.takeIf { it in kinds }
+    val language = chosenLanguage?.takeIf { it in languages }
     val matching = inRepo.filter { item ->
         item.remote.name.contains(query.trim(), ignoreCase = true) &&
             (kind?.matches(item.remote.types) ?: true) &&
@@ -218,14 +223,15 @@ private fun Library(
                     repos = repos,
                     failed = state.listingErrors.keys.toSet(),
                     selected = repoUrl,
-                    onSelect = { repo -> repoUrl = repo.url.takeIf { it != repoUrl } },
+                    onSelect = { repo -> chosenRepo = repo.url.takeIf { it != repoUrl } },
+                    busy = repos.map { it.url }.filter { state.busy[it] == true }.toSet(),
                     onRetry = state::retry,
                     onRemove = onRemoveRepo,
                 )
             }
             item(key = "kinds") {
                 Box(modifier = Modifier.padding(vertical = 10.dp)) {
-                    KindRow(MediaKind.of(inRepo.flatMap { it.remote.types }), kind) { kind = it }
+                    KindRow(kinds, kind) { chosenKind = it }
                 }
             }
             items(shown, key = { it.key }) { item ->
@@ -241,7 +247,12 @@ private fun Library(
             if (shown.isEmpty()) {
                 item(key = "nothing") {
                     Box(modifier = Modifier.fillMaxWidth().padding(56.dp), contentAlignment = Alignment.Center) {
-                        if (loading) CircularProgressIndicator() else Nothing(CloudStreamIcons.Search, "No plugins here")
+                        when {
+                            loading -> CircularProgressIndicator()
+                            items.isEmpty() && state.listingErrors.isNotEmpty() ->
+                                Nothing(CloudStreamIcons.Warning, "Couldn't load. Tap the repository to try again.")
+                            else -> Nothing(CloudStreamIcons.Search, "No plugins here")
+                        }
                     }
                 }
             }
@@ -257,10 +268,10 @@ private fun Library(
 
     if (choosingLanguage) {
         LanguageSheet(
-            languages = inRepo.mapNotNull { it.remote.language }.distinct().sorted(),
+            languages = languages,
             selected = language,
             onSelect = {
-                language = it
+                chosenLanguage = it
                 choosingLanguage = false
             },
             onDismiss = { choosingLanguage = false },
@@ -346,13 +357,14 @@ private fun items(
             installed = plugin,
             update = state.updateFor(plugin),
             error = errors[plugin.key],
+            notice = state.noticeFor(plugin, hasRepo = plugin.repoUrl in byUrl),
             busy = state.busy[plugin.key] == true || state.busy[plugin.remote.url] == true,
             hasSettings = state.withSettings[plugin.key] == true,
         )
     }
     val keys = installed.map { it.key }.toSet()
     val available = repos.flatMap { repo ->
-        state.listings[repo.url].orEmpty().mapNotNull { remote ->
+        state.listings[repo.url]?.plugins.orEmpty().mapNotNull { remote ->
             val key = PluginFiles.keyOf(repo.url, remote.internalName)
             if (key in keys) return@mapNotNull null
 
@@ -363,6 +375,7 @@ private fun items(
                 installed = null,
                 update = null,
                 error = null,
+                notice = ManagerState.DOWN.takeIf { remote.isDown },
                 busy = state.busy[remote.url] == true,
                 hasSettings = false,
             )

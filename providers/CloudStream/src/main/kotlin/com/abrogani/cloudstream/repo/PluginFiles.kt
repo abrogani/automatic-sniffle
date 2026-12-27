@@ -3,9 +3,11 @@ package com.abrogani.cloudstream.repo
 import com.flixclusive.core.util.coroutines.FlxDispatchers.Companion.withIOContext
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import org.json.JSONObject
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
@@ -13,10 +15,11 @@ import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import java.util.zip.ZipFile
 
+@Serializable
 internal class PluginManifest(
-    val className: String,
-    val version: Int,
-    val requiresResources: Boolean,
+    @SerialName("pluginClassName") val className: String,
+    val version: Int = 0,
+    val requiresResources: Boolean = false,
 )
 
 internal class PluginFiles(
@@ -25,6 +28,7 @@ internal class PluginFiles(
 ) {
     private val client = client.newBuilder()
         .callTimeout(2, TimeUnit.MINUTES)
+        .followSslRedirects(false)
         .build()
 
     fun current(key: String): File? = file(key).takeIf(::isValid)
@@ -67,15 +71,15 @@ internal class PluginFiles(
             .forEach { it.delete() }
     }
 
+    fun deleteExcept(keys: Set<String>) {
+        directory.walkBottomUp()
+            .filter { it.isFile && it.name.substringBefore('.') !in keys }
+            .forEach { it.forceDelete() }
+    }
+
     fun manifest(file: File): PluginManifest = ZipFile(file).use { zip ->
         val entry = zip.getEntry("manifest.json") ?: throw IllegalStateException("The plugin has no manifest")
-        val json = JSONObject(zip.getInputStream(entry).bufferedReader().readText())
-
-        PluginManifest(
-            className = json.getString("pluginClassName"),
-            version = json.optInt("version"),
-            requiresResources = json.optBoolean("requiresResources"),
-        )
+        json.decodeFromString(zip.getInputStream(entry).bufferedReader().readText())
     }
 
     private suspend fun download(key: String, remote: RemotePlugin): File = withIOContext {
@@ -131,11 +135,17 @@ internal class PluginFiles(
     }
 
     companion object {
+        private val json = Json {
+            ignoreUnknownKeys = true
+            isLenient = true
+            coerceInputValues = true
+        }
         private const val MAX_BYTES = 50L * 1024 * 1024
 
         fun keyOf(repoUrl: String, internalName: String): String {
             val name = internalName.replace(Regex("[^A-Za-z0-9_-]"), "_").take(60)
-            return "$name-${repoUrl.sha256().take(8)}"
+            val source = if (name == internalName) repoUrl else "$repoUrl|$internalName"
+            return "$name-${source.sha256().take(8)}"
         }
 
         private fun String.sha256(): String =

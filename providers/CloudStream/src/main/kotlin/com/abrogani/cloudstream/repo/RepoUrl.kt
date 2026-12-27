@@ -19,6 +19,10 @@ internal object RepoUrl {
         return url.takeIf { it.startsWith("https://") && it.length > "https://".length }
     }
 
+    fun isSame(first: String, second: String): Boolean = canonical(first) == canonical(second)
+
+    private fun canonical(url: String): String = url.replace("/refs/heads/", "/").trimEnd('/')
+
     fun shortlink(input: String): String? {
         val code = input.trim()
         if (!SHORT_CODE.matches(code)) return null

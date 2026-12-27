@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -73,7 +74,8 @@ internal fun PluginSheet(item: PluginItem, actions: PluginActions, onDismiss: ()
                 }
             }
 
-            item.error?.let { Problem(it) }
+            item.error?.let { Problem(it, CloudStreamColors.Alert) }
+            item.notice?.let { Problem(it, CloudStreamColors.Warning) }
 
             item.remote.description?.takeIf { it.isNotBlank() }?.let {
                 Text(
@@ -167,17 +169,17 @@ private fun InstalledTiles(item: PluginItem, actions: PluginActions) {
 }
 
 @Composable
-private fun Problem(message: String) {
+private fun Problem(message: String, color: Color) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(CloudStreamColors.Alert.copy(alpha = 0.14f))
+            .background(color.copy(alpha = 0.14f))
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(CloudStreamIcons.Warning, contentDescription = null, tint = CloudStreamColors.Alert, modifier = Modifier.size(22.dp))
+        Icon(CloudStreamIcons.Warning, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
         Text(message, style = MaterialTheme.typography.bodySmall, maxLines = 4, overflow = TextOverflow.Ellipsis)
     }
 }

@@ -29,13 +29,14 @@ internal class PluginCaller(
     suspend fun api(ref: MediaRef): PluginApi = api(ref.plugin, ref.api)
 
     suspend fun api(plugin: String, name: String): PluginApi {
-        val loaded = store.load(context, plugin)
+        val installed = store.resolve(plugin)
+        val loaded = store.load(context, installed.key)
         val apis = loaded.apis
         val api = apis.firstOrNull { it.name == name }
             ?: apis.singleOrNull()
             ?: throw IllegalStateException("$name is no longer part of its plugin")
 
-        return PluginApi(store.plugins().first { it.key == plugin }, api)
+        return PluginApi(installed, api)
     }
 
     suspend fun <T> call(target: PluginApi, timeoutMs: Long, report: Boolean = true, block: suspend (MainAPI) -> T): T {

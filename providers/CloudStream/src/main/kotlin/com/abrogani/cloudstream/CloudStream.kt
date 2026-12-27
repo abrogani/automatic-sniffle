@@ -90,7 +90,10 @@ class CloudStream : ProviderPlugin() {
     private fun parts(context: Context): Parts = parts ?: synchronized(this) {
         parts ?: Parts(context.applicationContext).also {
             parts = it
-            scope.launch { autoUpdate(context.applicationContext, it.store) }
+            scope.launch {
+                it.store.deleteLeftovers()
+                autoUpdate(context.applicationContext, it.store)
+            }
         }
     }
 
@@ -99,14 +102,14 @@ class CloudStream : ProviderPlugin() {
         val now = System.currentTimeMillis()
         if (now - settings.getLong(LAST_UPDATE_KEY, 0L) < UPDATE_INTERVAL_MS) return
 
-        val updated = store.updateAll(context)
+        val updated = store.updateAll(context) ?: return
         settings.setLong(LAST_UPDATE_KEY, now)
         if (updated > 0) infoLog("[CloudStream] Updated $updated plugins")
     }
 
     private inner class Parts(context: Context) {
         private val client = OkHttpClient()
-        private val files = PluginFiles(client, File(context.filesDir, "cs3"))
+        private val files = PluginFiles(client, File(context.filesDir, "cloudstream/$id"))
         val store = PluginStore(settings, RepoClient(client), files, PluginHost(files))
         private val caller = PluginCaller(context, store, scope)
         private val types = TypeResolver(settings, caller)

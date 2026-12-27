@@ -75,7 +75,11 @@ internal class TypeResolver(
 
     private suspend fun save(id: String, verdict: Boolean) = settingsLock.withLock {
         val current = verdicts()
-        if (current[id] != verdict) settings.setObject(KEY, current + (id to verdict))
+        if (current[id] == verdict) return@withLock
+
+        val (plugin, version) = id.split("|")
+        val outdated = current.keys.filter { it.startsWith("$plugin|") && !it.startsWith("$plugin|$version|") }
+        settings.setObject(KEY, current - outdated.toSet() + (id to verdict))
     }
 
     private fun isClaimedMovie(item: SearchResponse): Boolean =

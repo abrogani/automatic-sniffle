@@ -41,6 +41,11 @@ Popups can only appear on that page, not while browsing. The plugin is reloaded 
 - **Fallback:** if a title's own plugin gives no stream, or was turned off or removed, every other enabled plugin is asked
   the same way. Tags, years and "Season 2" are taken out of the title first.
 - **Matching:** same normalized title and a year within 1. Longer or shorter titles need a matching year or IMDb/TMDB id.
+- **Removing a repository** removes its plugins too. If it, or one of its plugins, disappears upstream, installed plugins
+  keep working without updates and the manager says so.
+- **Install, update and remove** run one at a time and finish even if the screen is closed. Each re-reads the saved list
+  first, so nothing removed or turned off comes back. Files with no saved plugin are deleted at start.
+- **Saved titles** whose plugin is missing open with the same plugin from another repository, if one is installed.
 - **Updates:** a new version that fails to load is rolled back and skipped until the next one.
 - **Not supported:** DRM streams (skipped), `http://` streams (sent, but the host blocks cleartext), posters that need
   headers, plugin video actions, sync.
