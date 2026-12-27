@@ -117,6 +117,7 @@ class LookMovieBrowseTest {
         expectThat(movie) {
             get { title }.isEqualTo("Inception")
             get { runtime }.isEqualTo(148)
+            get { certification }.isEqualTo("FullHD")
             get { rating }.isEqualTo(8.8)
             get { externalIds[MediaIdSource.IMDB] }.isEqualTo("tt1375666")
             get { casts.first().name }.isEqualTo("Leonardo DiCaprio")
@@ -136,6 +137,7 @@ class LookMovieBrowseTest {
         expectThat(show.seasons.map { it.number }).containsExactly(1, 2)
         expectThat((show.seasons.first() as Season.Full).episodes.map { it.number }).containsExactly(1, 2, 3)
         expectThat(show.totalEpisodes).isEqualTo(6)
+        expectThat(show.certification).isEqualTo("FullHD")
         expectThat(show.getEpisode(2, 1)?.id?.toLongOrNull()).isNotNull()
         expectThat(site.requests).hasSize(1)
     }

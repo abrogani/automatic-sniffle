@@ -59,12 +59,16 @@ internal fun MediaDto.toMovie(id: String, fallbackTitle: String, providerId: Str
     language = originalLang.orNullIfBlank(),
     overview = description.orNullIfBlank(),
     tagLine = tagline.orNullIfBlank(),
+    certification = certificationOrQuality(),
     casts = castList(),
     recommendations = relatedList(providerId, MediaType.MOVIE),
 )
 
 internal fun MediaDto.releaseMillis(): Long? =
     (releaseDate ?: firstAirDate).toDateMillis() ?: year?.takeIf { it > 0 }?.toReleaseDate()
+
+/** The API has no certifications, so the quality (e.g. FullHD) takes its place. */
+internal fun MediaDto.certificationOrQuality(): String? = qualityLabel.orNullIfBlank()
 
 internal fun MediaDto.externalIds(): Map<MediaIdSource, String> =
     imdbId.orNullIfBlank()?.let { mapOf(MediaIdSource.IMDB to it) }.orEmpty()

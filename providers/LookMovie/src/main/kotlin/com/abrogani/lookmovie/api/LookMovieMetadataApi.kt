@@ -3,6 +3,7 @@ package com.abrogani.lookmovie.api
 import com.abrogani.lookmovie.dto.EpisodeDto
 import com.abrogani.lookmovie.dto.MediaDto
 import com.abrogani.lookmovie.extensions.castList
+import com.abrogani.lookmovie.extensions.certificationOrQuality
 import com.abrogani.lookmovie.extensions.externalIds
 import com.abrogani.lookmovie.extensions.genreList
 import com.abrogani.lookmovie.extensions.orNullIfBlank
@@ -47,6 +48,7 @@ internal class LookMovieMetadataApi(
             language = summary.language,
             overview = summary.overview,
             tagLine = dto.tagline.orNullIfBlank(),
+            certification = dto.certificationOrQuality(),
             casts = dto.castList(),
             recommendations = dto.relatedList(providerId, MediaType.SHOW),
             seasons = seasons,

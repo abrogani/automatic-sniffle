@@ -38,6 +38,8 @@ internal data class MediaDto(
     val firstAirDate: String?,
     @SerializedName("resource_type")
     val resourceType: String?,
+    @SerializedName("quality_label")
+    val qualityLabel: String?,
     val related: List<MediaDto>?,
     val cast: List<CastDto>?,
     val episodes: List<EpisodeDto>?,
