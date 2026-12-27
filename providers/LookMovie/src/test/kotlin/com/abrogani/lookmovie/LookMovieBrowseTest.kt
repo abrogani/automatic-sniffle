@@ -47,7 +47,7 @@ class LookMovieBrowseTest {
         site.answer("/v2/shows/index", """{"items":[],"_meta":{"currentPage":4,"pageCount":4}}""")
         val api = LookMovieCatalogApi(site.client, PROVIDER_ID)
 
-        val page = api.getCatalogItems(api.getCatalogs().last(), 4)
+        val page = api.getCatalogItems(api.getCatalogs().first { it.name == "Latest Shows" }, 4)
 
         expectThat(page.hasNextPage).isFalse()
     }
@@ -61,6 +61,34 @@ class LookMovieBrowseTest {
         repeat(2) { expectThat(api.getCatalogItems(hot, 1).results).hasSize(2) }
 
         expectThat(site.requests).hasSize(1)
+    }
+
+    @Test
+    fun `collections mix movies and shows`() = runTest {
+        site.answer(
+            "/v2/collection/view",
+            """{"title":"Western","items":[
+                {"slug":"a","title":"A","resource_type":"movie"},
+                {"slug":"b","title":"B","resource_type":"show"}
+            ],"_meta":{"currentPage":2,"pageCount":3}}"""
+        )
+        val api = LookMovieCatalogApi(site.client, PROVIDER_ID)
+
+        val page = api.getCatalogItems(api.getCatalogs().first { it.name == "Western" }, 2)
+
+        expectThat(page.results.map { it.type }).containsExactly(MediaType.MOVIE, MediaType.SHOW)
+        expectThat(page.hasNextPage).isTrue()
+        expectThat(site.requests.single().url) {
+            get { queryParameter("id") }.isEqualTo("33")
+            get { queryParameter("page") }.isEqualTo("2")
+        }
+    }
+
+    @Test
+    fun `catalog urls are unique`() = runTest {
+        val urls = LookMovieCatalogApi(site.client, PROVIDER_ID).getCatalogs().map { it.url }
+
+        expectThat(urls.distinct()).hasSize(urls.size)
     }
 
     @Test

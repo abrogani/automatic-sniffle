@@ -32,7 +32,9 @@ class LookMovieApiTest {
     fun `catalogs return items`() = runTest {
         val api = LookMovieCatalogApi(client, PROVIDER_ID)
 
-        api.getCatalogs().forEach { expectThat(api.getCatalogItems(it, 1).results).isNotEmpty() }
+        api.getCatalogs()
+            .filter { "/collection/" !in it.url || it.name == "Western" }
+            .forEach { expectThat(api.getCatalogItems(it, 1).results).isNotEmpty() }
     }
 
     @Test
@@ -45,7 +47,8 @@ class LookMovieApiTest {
     @Test
     fun `a searched show has playable episodes`() = runTest {
         (searchApi.filters.flatten().first() as Filter.Select<*>).state = 1
-        val result = searchApi.search("Breaking Bad", 1, searchApi.filters).results.first()
+        val result = searchApi.search("Breaking Bad", 1, searchApi.filters).results
+            .first { it.externalIds[MediaIdSource.IMDB] == "tt0903747" }
         val show = metadataApi.getShow(result)
 
         expectThat(result.type).isEqualTo(MediaType.SHOW)
