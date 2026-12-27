@@ -33,7 +33,6 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
-import java.lang.ref.WeakReference
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -278,8 +277,8 @@ internal class Cs3PluginLoader(
         // Reflection: the compiler rejects these as prerelease-only APIs.
         runCatching {
             Class.forName("com.lagradost.api.ContextHelper_androidKt")
-                .getMethod("setCtx", WeakReference::class.java)
-                .invoke(null, WeakReference(context))
+                .getMethod("setContext", Any::class.java)
+                .invoke(null, context)
         }.onFailure { warnLog("[StreamPlay] Could not set CloudStream's context holder: $it") }
 
         runCatching {
