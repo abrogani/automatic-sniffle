@@ -1,0 +1,270 @@
+[
+ {
+  "code": "featured_movies",
+  "title": "Featured Movies",
+  "items": [
+   {
+    "id": 161117,
+    "slug": "38058097-club-kid-2026",
+    "year": 2026,
+    "title": "Club Kid",
+    "description": "A hard-partying New York City club promoter sees his whirlwind lifestyle upended by the arrival of the 10-year-old son he never knew he had.",
+    "duration": 122,
+    "imdb_rating": 8,
+    "backdrop": {
+     "w342": "https://lmscript.xyz/images/b/w342/a9123ae0ea6060c97c6eeb97fc11a33d.webp",
+     "w780": "https://lmscript.xyz/images/b/w780/a9123ae0ea6060c97c6eeb97fc11a33d.webp",
+     "w1280": "https://lmscript.xyz/images/b/w1280/a9123ae0ea6060c97c6eeb97fc11a33d.webp"
+    },
+    "logo": "",
+    "qualities": [
+     "SD",
+     "HD",
+     "FHD"
+    ],
+    "original_title": "Original title placeholder",
+    "subtitles_languages": [
+     "English",
+     "French",
+     "Spanish",
+     "Hebrew",
+     "Dutch",
+     "Russian",
+     "Polish"
+    ],
+    "homepage": "https://a24films.com/films/club-kid",
+    "budget": 5000000,
+    "tagline": "Welcome to the family.",
+    "poster": {
+     "w100": "https://lmscript.xyz/images/p/w100/3b7ff1ba8b35de07cfdacd4c3378194b.webp",
+     "w200": "https://lmscript.xyz/images/p/w200/3b7ff1ba8b35de07cfdacd4c3378194b.webp",
+     "w300": "https://lmscript.xyz/images/p/w300/3b7ff1ba8b35de07cfdacd4c3378194b.webp",
+     "w400": "https://lmscript.xyz/images/p/w400/3b7ff1ba8b35de07cfdacd4c3378194b.webp",
+     "w500": "https://lmscript.xyz/images/p/w500/3b7ff1ba8b35de07cfdacd4c3378194b.webp",
+     "w750": "https://lmscript.xyz/images/p/w750/3b7ff1ba8b35de07cfdacd4c3378194b.webp"
+    },
+    "link": "https://lmscript.xyz/v2/movies/view?id=161117",
+    "date_added": "2026-12-27 07:50:44",
+    "youtube": "guKEdb_iRXw",
+    "quality_label": "FullHD",
+    "has_hash": 1,
+    "priority": 0,
+    "created_at": "2026-12-22 08:40:08",
+    "updated_at": "2026-12-27 04:50:47",
+    "genres": [
+     {
+      "id": 35,
+      "title": "Comedy"
+     },
+     {
+      "id": 18,
+      "title": "Drama"
+     }
+    ],
+    "original_lang": "en",
+    "country": "us",
+    "release_date": "2026-11-04 00:00:00",
+    "imdb_id": "tt38058097",
+    "resource_type": "movie"
+   },
+   {
+    "id": 158839,
+    "slug": "38686316-ghost-soldier-2026",
+    "year": 2026,
+    "title": "Ghost Soldier",
+    "description": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+    "duration": 90,
+    "imdb_rating": 6.5,
+    "backdrop": {
+     "w342": "https://lmscript.xyz/images/b/w342/35fe6f2863add6fada585a6378ac7222.webp",
+     "w780": "https://lmscript.xyz/images/b/w780/35fe6f2863add6fada585a6378ac7222.webp",
+     "w1280": "https://lmscript.xyz/images/b/w1280/35fe6f2863add6fada585a6378ac7222.webp"
+    },
+    "logo": "",
+    "qualities": [
+     "SD",
+     "HD",
+     "FHD"
+    ],
+    "original_title": "Original title placeholder",
+    "subtitles_languages": [
+     "English",
+     "French",
+     "Spanish",
+     "Hebrew",
+     "Dutch",
+     "Russian",
+     "Polish"
+    ],
+    "homepage": "https://ghostsoldier.movie",
+    "budget": 18000000,
+    "tagline": "Heaven sent. Hell to pay.",
+    "poster": {
+     "w100": "https://lmscript.xyz/images/p/w100/03a5dbb1f957b20c4e35c85d2de10770.webp",
+     "w200": "https://lmscript.xyz/images/p/w200/03a5dbb1f957b20c4e35c85d2de10770.webp",
+     "w300": "https://lmscript.xyz/images/p/w300/03a5dbb1f957b20c4e35c85d2de10770.webp",
+     "w400": "https://lmscript.xyz/images/p/w400/03a5dbb1f957b20c4e35c85d2de10770.webp",
+     "w500": "https://lmscript.xyz/images/p/w500/03a5dbb1f957b20c4e35c85d2de10770.webp",
+     "w750": "https://lmscript.xyz/images/p/w750/03a5dbb1f957b20c4e35c85d2de10770.webp"
+    },
+    "link": "https://lmscript.xyz/v2/movies/view?id=158839",
+    "date_added": "2026-12-26 21:59:53",
+    "youtube": "UKaWzMf9Ybc",
+    "quality_label": "FullHD",
+    "has_hash": 1,
+    "priority": 0,
+    "created_at": "2026-11-13 09:22:37",
+    "updated_at": "2026-12-26 18:59:53",
+    "genres": [
+     {
+      "id": 28,
+      "title": "Action"
+     },
+     {
+      "id": 53,
+      "title": "Thriller"
+     }
+    ],
+    "original_lang": "en",
+    "country": "us",
+    "release_date": "2026-11-04 00:00:00",
+    "imdb_id": "tt38686316",
+    "resource_type": "movie"
+   }
+  ]
+ },
+ {
+  "code": "latest_movies_added",
+  "title": "Latest Added Movies",
+  "items": [
+   {
+    "id": 10950,
+    "slug": "1535438-hope-springs-2012",
+    "year": 2012,
+    "title": "Hope Springs",
+    "description": "After thirty years of marriage, a middle-aged couple attends an intense, week-long counseling session to work on their relationship.",
+    "duration": 100,
+    "imdb_rating": 6.3,
+    "backdrop": {
+     "w342": "https://lmscript.xyz/images/b/w342/0eea1eab8ddabe5ce154c3ddd5f63477.webp",
+     "w780": "https://lmscript.xyz/images/b/w780/0eea1eab8ddabe5ce154c3ddd5f63477.webp",
+     "w1280": "https://lmscript.xyz/images/b/w1280/0eea1eab8ddabe5ce154c3ddd5f63477.webp"
+    },
+    "logo": "",
+    "qualities": [
+     "SD",
+     "HD",
+     "FHD"
+    ],
+    "original_title": "Original title placeholder",
+    "subtitles_languages": [
+     "English",
+     "French",
+     "Spanish",
+     "Hebrew",
+     "Dutch",
+     "Russian",
+     "Polish"
+    ],
+    "homepage": "",
+    "budget": 30000000,
+    "tagline": "Sometimes to keep the magic, you need to learn a few tricks.",
+    "poster": {
+     "w100": "https://lmscript.xyz/images/p/w100/d5bf5973468530026b3cdc7eaeac92fa.webp",
+     "w200": "https://lmscript.xyz/images/p/w200/d5bf5973468530026b3cdc7eaeac92fa.webp",
+     "w300": "https://lmscript.xyz/images/p/w300/d5bf5973468530026b3cdc7eaeac92fa.webp",
+     "w400": "https://lmscript.xyz/images/p/w400/d5bf5973468530026b3cdc7eaeac92fa.webp",
+     "w500": "https://lmscript.xyz/images/p/w500/d5bf5973468530026b3cdc7eaeac92fa.webp",
+     "w750": "https://lmscript.xyz/images/p/w750/d5bf5973468530026b3cdc7eaeac92fa.webp"
+    },
+    "link": "https://lmscript.xyz/v2/movies/view?id=10950",
+    "date_added": "2026-12-27 13:13:37",
+    "youtube": "tjymM95UWlc",
+    "quality_label": "HD",
+    "has_hash": 0,
+    "priority": 0,
+    "created_at": "2022-06-20 13:59:12",
+    "updated_at": "2026-12-27 10:13:39",
+    "genres": [
+     {
+      "id": 18,
+      "title": "Drama"
+     },
+     {
+      "id": 35,
+      "title": "Comedy"
+     },
+     {
+      "id": 10749,
+      "title": "Romance"
+     }
+    ],
+    "original_lang": "en",
+    "country": "us",
+    "release_date": "2012-08-07 00:00:00",
+    "imdb_id": "tt1535438",
+    "resource_type": "movie"
+   },
+   {
+    "id": 117652,
+    "slug": "0165494-ringmaster-1998",
+    "year": 1998,
+    "title": "Ringmaster",
+    "description": "Jerry Springer stars as more or less himself, the host of a raunchy, controversial and popular Los Angeles talk show which features everyday people with problems and who frequently vent their problems on the air.",
+    "duration": 90,
+    "imdb_rating": 3.4,
+    "backdrop": {
+     "w342": "https://lmscript.xyz/images/b/w342/fe94d638575d573fde5f3712d9412609.webp",
+     "w780": "https://lmscript.xyz/images/b/w780/fe94d638575d573fde5f3712d9412609.webp",
+     "w1280": "https://lmscript.xyz/images/b/w1280/fe94d638575d573fde5f3712d9412609.webp"
+    },
+    "logo": "",
+    "qualities": [
+     "SD",
+     "HD",
+     "FHD"
+    ],
+    "original_title": "Original title placeholder",
+    "subtitles_languages": [
+     "English",
+     "French",
+     "Spanish",
+     "Hebrew",
+     "Dutch",
+     "Russian",
+     "Polish"
+    ],
+    "homepage": "",
+    "budget": 3500000,
+    "tagline": "",
+    "poster": {
+     "w100": "https://lmscript.xyz/images/p/w100/b8bee18a0c7a32bad7210a5826ee341f.webp",
+     "w200": "https://lmscript.xyz/images/p/w200/b8bee18a0c7a32bad7210a5826ee341f.webp",
+     "w300": "https://lmscript.xyz/images/p/w300/b8bee18a0c7a32bad7210a5826ee341f.webp",
+     "w400": "https://lmscript.xyz/images/p/w400/b8bee18a0c7a32bad7210a5826ee341f.webp",
+     "w500": "https://lmscript.xyz/images/p/w500/b8bee18a0c7a32bad7210a5826ee341f.webp",
+     "w750": "https://lmscript.xyz/images/p/w750/b8bee18a0c7a32bad7210a5826ee341f.webp"
+    },
+    "link": "https://lmscript.xyz/v2/movies/view?id=117652",
+    "date_added": "2026-12-27 09:24:54",
+    "youtube": "bK_25NimbqU",
+    "quality_label": "FullHD",
+    "has_hash": 1,
+    "priority": 0,
+    "created_at": "2022-11-05 10:00:11",
+    "updated_at": "2026-12-27 06:24:57",
+    "genres": [
+     {
+      "id": 35,
+      "title": "Comedy"
+     }
+    ],
+    "original_lang": "en",
+    "country": "us",
+    "release_date": "1998-11-25 00:00:00",
+    "imdb_id": "tt0165494",
+    "resource_type": "movie"
+   }
+  ]
+ }
+]

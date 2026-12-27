@@ -1,0 +1,240 @@
+{
+ "id": 9517,
+ "slug": "1375666-inception-2010",
+ "year": 2010,
+ "title": "Inception",
+ "description": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+ "duration": 148,
+ "imdb_rating": 8.8,
+ "backdrop": {
+  "w342": "https://lmscript.xyz/images/b/w342/3c8b170824765bba823af940eb98c497.webp",
+  "w780": "https://lmscript.xyz/images/b/w780/3c8b170824765bba823af940eb98c497.webp",
+  "w1280": "https://lmscript.xyz/images/b/w1280/3c8b170824765bba823af940eb98c497.webp"
+ },
+ "logo": "",
+ "qualities": [
+  "SD",
+  "HD",
+  "FHD"
+ ],
+ "original_title": "Original title placeholder",
+ "subtitles_languages": [
+  "English",
+  "French",
+  "Spanish",
+  "Hebrew",
+  "Dutch",
+  "Russian",
+  "Polish"
+ ],
+ "homepage": "https://www.warnerbros.com/movies/inception",
+ "budget": 160000000,
+ "tagline": "Your mind is the scene of the crime.",
+ "poster": {
+  "w100": "https://lmscript.xyz/images/p/w100/7b7cd824a913e459a4b9d0b8f01ba731.webp",
+  "w200": "https://lmscript.xyz/images/p/w200/7b7cd824a913e459a4b9d0b8f01ba731.webp",
+  "w300": "https://lmscript.xyz/images/p/w300/7b7cd824a913e459a4b9d0b8f01ba731.webp",
+  "w400": "https://lmscript.xyz/images/p/w400/7b7cd824a913e459a4b9d0b8f01ba731.webp",
+  "w500": "https://lmscript.xyz/images/p/w500/7b7cd824a913e459a4b9d0b8f01ba731.webp",
+  "w750": "https://lmscript.xyz/images/p/w750/7b7cd824a913e459a4b9d0b8f01ba731.webp"
+ },
+ "link": "https://lmscript.xyz/v2/movies/view?id=9517",
+ "date_added": "2025-11-10 04:37:30",
+ "youtube": "cdx31ak4KbQ",
+ "quality_label": "FullHD",
+ "has_hash": 3,
+ "priority": 0,
+ "created_at": "2022-06-20 13:59:12",
+ "updated_at": "2026-10-28 13:12:23",
+ "genres": [
+  {
+   "id": 28,
+   "title": "Action"
+  },
+  {
+   "id": 878,
+   "title": "Science Fiction"
+  },
+  {
+   "id": 12,
+   "title": "Adventure"
+  }
+ ],
+ "original_lang": "en",
+ "country": "gb",
+ "release_date": "2010-07-15 00:00:00",
+ "imdb_id": "tt1375666",
+ "resource_type": "movie",
+ "related": [
+  {
+   "id": 67939,
+   "slug": "7456310-anna-2019",
+   "year": 2019,
+   "title": "Anna",
+   "description": "Beneath Anna Poliatova's striking beauty lies a secret that will unleash her indelible strength and skill to become one of the world's most feared government assassins.",
+   "duration": 119,
+   "imdb_rating": 6.7,
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/d3ca81fa4c746fabaec0f6024b4f28f3.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/d3ca81fa4c746fabaec0f6024b4f28f3.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/d3ca81fa4c746fabaec0f6024b4f28f3.webp"
+   },
+   "logo": "",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "homepage": "https://anna.movie",
+   "budget": 34000000,
+   "tagline": "Never make the weapon the target",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/ea072de96b161d25e57568fab4d0631f.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/ea072de96b161d25e57568fab4d0631f.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/ea072de96b161d25e57568fab4d0631f.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/ea072de96b161d25e57568fab4d0631f.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/ea072de96b161d25e57568fab4d0631f.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/ea072de96b161d25e57568fab4d0631f.webp"
+   },
+   "link": "https://lmscript.xyz/v2/movies/view?id=67939",
+   "date_added": "2026-09-29 02:21:34",
+   "youtube": "oZSMV-NDH4w",
+   "quality_label": "FullHD",
+   "has_hash": 1,
+   "priority": 0,
+   "created_at": "2022-06-20 13:59:12",
+   "updated_at": "2026-10-28 13:13:36",
+   "genres": [
+    {
+     "id": 28,
+     "title": "Action"
+    },
+    {
+     "id": 12,
+     "title": "Adventure"
+    },
+    {
+     "id": 53,
+     "title": "Thriller"
+    }
+   ],
+   "original_lang": "en",
+   "country": "fr",
+   "release_date": "2019-06-19 00:00:00",
+   "imdb_id": "tt7456310",
+   "resource_type": "movie"
+  },
+  {
+   "id": 1429,
+   "slug": "walking-tall-1973",
+   "year": 1973,
+   "title": "Walking Tall",
+   "description": "Ex-wrestler and Tennessee Sheriff Buford Pusser walks tall and carries a big stick as he tussles with county-wide corruption and moonshining thugs.",
+   "duration": 125,
+   "imdb_rating": 6.9,
+   "backdrop": {
+    "w342": "https://lmscript.xyz/images/b/w342/aca0d877282a284a16dbf4d69be807ed.webp",
+    "w780": "https://lmscript.xyz/images/b/w780/aca0d877282a284a16dbf4d69be807ed.webp",
+    "w1280": "https://lmscript.xyz/images/b/w1280/aca0d877282a284a16dbf4d69be807ed.webp"
+   },
+   "logo": "",
+   "qualities": [
+    "SD",
+    "HD",
+    "FHD"
+   ],
+   "original_title": "Original title placeholder",
+   "subtitles_languages": [
+    "English",
+    "French",
+    "Spanish",
+    "Hebrew",
+    "Dutch",
+    "Russian",
+    "Polish"
+   ],
+   "homepage": "",
+   "budget": 500000,
+   "tagline": "The measure of a man is how tall he walks.",
+   "poster": {
+    "w100": "https://lmscript.xyz/images/p/w100/05a8e66b5f8d543811660f9a95c706cb.webp",
+    "w200": "https://lmscript.xyz/images/p/w200/05a8e66b5f8d543811660f9a95c706cb.webp",
+    "w300": "https://lmscript.xyz/images/p/w300/05a8e66b5f8d543811660f9a95c706cb.webp",
+    "w400": "https://lmscript.xyz/images/p/w400/05a8e66b5f8d543811660f9a95c706cb.webp",
+    "w500": "https://lmscript.xyz/images/p/w500/05a8e66b5f8d543811660f9a95c706cb.webp",
+    "w750": "https://lmscript.xyz/images/p/w750/05a8e66b5f8d543811660f9a95c706cb.webp"
+   },
+   "link": "https://lmscript.xyz/v2/movies/view?id=1429",
+   "date_added": "2018-03-12 15:05:52",
+   "youtube": "oejUHM2jngw",
+   "quality_label": "SD",
+   "has_hash": 3,
+   "priority": 0,
+   "created_at": "2022-06-20 13:59:12",
+   "updated_at": "2026-10-28 13:11:48",
+   "genres": [
+    {
+     "id": 28,
+     "title": "Action"
+    },
+    {
+     "id": 80,
+     "title": "Crime"
+    },
+    {
+     "id": 18,
+     "title": "Drama"
+    }
+   ],
+   "original_lang": "en",
+   "country": "us",
+   "release_date": "1973-02-22 00:00:00",
+   "imdb_id": "tt0070895",
+   "resource_type": "movie"
+  }
+ ],
+ "cast": [
+  {
+   "id": 4110,
+   "hero": "Dom Cobb",
+   "photo": {
+    "w45": "https://lmscript.xyz/images/f/w45/0b605281998c08f5b760d7df273cf36c.webp",
+    "w90": "https://lmscript.xyz/images/f/w90/0b605281998c08f5b760d7df273cf36c.webp",
+    "w185": "https://lmscript.xyz/images/f/w185/0b605281998c08f5b760d7df273cf36c.webp"
+   },
+   "photo_with_face": {
+    "w45": "https://lmscript.xyz/images/f/w45/0b605281998c08f5b760d7df273cf36c.webp",
+    "w90": "https://lmscript.xyz/images/f/w90/0b605281998c08f5b760d7df273cf36c.webp",
+    "w185": "https://lmscript.xyz/images/f/w185/0b605281998c08f5b760d7df273cf36c.webp"
+   },
+   "role": "actor",
+   "full_name": "Leonardo DiCaprio"
+  },
+  {
+   "id": 29807,
+   "hero": "Arthur",
+   "photo": {
+    "w45": "https://lmscript.xyz/images/f/w45/4019fcbd8d6ebf5c682c7e52833ebc7e.webp",
+    "w90": "https://lmscript.xyz/images/f/w90/4019fcbd8d6ebf5c682c7e52833ebc7e.webp",
+    "w185": "https://lmscript.xyz/images/f/w185/4019fcbd8d6ebf5c682c7e52833ebc7e.webp"
+   },
+   "photo_with_face": {
+    "w45": "https://lmscript.xyz/images/f/w45/4019fcbd8d6ebf5c682c7e52833ebc7e.webp",
+    "w90": "https://lmscript.xyz/images/f/w90/4019fcbd8d6ebf5c682c7e52833ebc7e.webp",
+    "w185": "https://lmscript.xyz/images/f/w185/4019fcbd8d6ebf5c682c7e52833ebc7e.webp"
+   },
+   "role": "actor",
+   "full_name": "Joseph Gordon-Levitt"
+  }
+ ]
+}

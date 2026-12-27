@@ -1,12 +1,9 @@
 package com.abrogani.lookmovie.api
 
-import com.abrogani.lookmovie.dto.SearchItemDto
-import com.abrogani.lookmovie.dto.SearchResponseDto
-import com.abrogani.lookmovie.extensions.fromJson
-import com.abrogani.lookmovie.extensions.removeAccents
-import com.abrogani.lookmovie.extensions.toAbsoluteUrl
-import com.abrogani.lookmovie.extensions.toReleaseDate
-import com.flixclusive.core.util.network.okhttp.request
+import com.abrogani.lookmovie.dto.MediaDto
+import com.abrogani.lookmovie.dto.PagedDto
+import com.abrogani.lookmovie.extensions.path
+import com.abrogani.lookmovie.extensions.toPaginatedMedia
 import com.flixclusive.model.media.PartialMedia
 import com.flixclusive.model.media.common.MediaType
 import com.flixclusive.model.media.common.PaginatedMedia
@@ -14,15 +11,27 @@ import com.flixclusive.provider.capability.SearchProviderApi
 import com.flixclusive.provider.filter.Filter
 import com.flixclusive.provider.filter.FilterGroup
 import com.flixclusive.provider.filter.FilterList
-import okhttp3.OkHttpClient
-import java.net.URLEncoder
 
 private const val TYPE_FILTER_NAME = "Type"
 private const val TYPE_MOVIES_INDEX = 0
 private const val TYPE_SHOWS_INDEX = 1
+private const val SORT_FILTER_NAME = "Sort by"
+private const val PAGE_SIZE = 30
 
-class LookMovieSearchApi(
-    private val client: OkHttpClient,
+/** [key] is null for the API's own order, which has no direction. */
+private enum class SortOption(val label: String, val key: String?) {
+    Rating("IMDb Rating", "rating"),
+    Year("Year", "year"),
+    Title("Title", "title"),
+    BestMatch("Best Match", null);
+
+    override fun toString() = label
+}
+
+private val DEFAULT_SORT = Filter.Sort.Selection(index = SortOption.Rating.ordinal, ascending = false)
+
+internal class LookMovieSearchApi(
+    private val client: LookMovieClient,
     private val providerId: String,
 ) : SearchProviderApi {
     override val filters: FilterList = FilterList(
@@ -33,6 +42,14 @@ class LookMovieSearchApi(
                 options = listOf("Movies", "Shows"),
                 state = TYPE_MOVIES_INDEX
             )
+        ),
+        FilterGroup(
+            name = SORT_FILTER_NAME,
+            Filter.Sort(
+                name = SORT_FILTER_NAME,
+                options = SortOption.entries,
+                state = DEFAULT_SORT
+            )
         )
     )
 
@@ -41,50 +58,37 @@ class LookMovieSearchApi(
         page: Int,
         filters: FilterList,
     ): PaginatedMedia<PartialMedia> {
-        // The do-search endpoints aren't paginated
-        if (page > 1) {
-            return PaginatedMedia(page = page, hasNextPage = false, results = emptyList())
-        }
-
-        val selectedType = filters
-            .flatten()
+        val allFilters = filters.flatten()
+        val selectedType = allFilters
             .filterIsInstance<Filter.Select<*>>()
             .firstOrNull { it.name == TYPE_FILTER_NAME }
             ?.state
-            ?: TYPE_MOVIES_INDEX
+        val selectedSort = allFilters
+            .filterIsInstance<Filter.Sort<*>>()
+            .firstOrNull { it.name == SORT_FILTER_NAME }
+            ?.state
+            ?: DEFAULT_SORT
 
-        val (endpoint, type) = when (selectedType) {
-            TYPE_SHOWS_INDEX -> "shows" to MediaType.SHOW
-            else -> "movies" to MediaType.MOVIE
-        }
+        val type = if (selectedType == TYPE_SHOWS_INDEX) MediaType.SHOW else MediaType.MOVIE
 
-        val encodedQuery = URLEncoder.encode(query.removeAccents(), "UTF-8")
-        val response = client.request(
-            url = "$BASE_URL/api/v1/$endpoint/do-search/?q=$encodedQuery"
-        ).execute().fromJson<SearchResponseDto>()
-
-        val results = response.result.orEmpty().map { it.toPartialMedia(type) }
-
-        return PaginatedMedia(
-            page = page,
-            hasNextPage = false,
-            results = results
-        )
+        return find(query, type, page, sort = selectedSort.toSortParam()).toPaginatedMedia(page, providerId, type)
     }
 
-    private fun SearchItemDto.toPartialMedia(type: MediaType): PartialMedia {
-        val path = if (type.isShow) "shows" else "movies"
+    private fun Filter.Sort.Selection.toSortParam(): String? =
+        SortOption.entries.getOrNull(index)?.key?.let { if (ascending) it else "-$it" }
 
-        return PartialMedia(
-            id = slug,
-            title = title,
-            posterImage = (poster?.get("w300") ?: poster?.values?.firstOrNull()).toAbsoluteUrl(BASE_URL),
-            rating = imdbRating?.toDoubleOrNull(),
-            releaseDate = year?.toReleaseDate(),
-            overview = description,
-            type = type,
-            providerId = providerId,
-            homePage = "$BASE_URL/$path/view/$slug",
-        )
-    }
+    /** Results are ordered by best match unless a [sort] is given. */
+    suspend fun find(
+        query: String,
+        type: MediaType,
+        page: Int = 1,
+        pageSize: Int = PAGE_SIZE,
+        sort: String? = null,
+    ): PagedDto<MediaDto> = client.get(
+        "${type.path}/search",
+        "q" to query.trim(),
+        "page" to "$page",
+        "per-page" to "$pageSize",
+        *listOfNotNull(sort?.let { "sort" to it }).toTypedArray(),
+    )
 }
