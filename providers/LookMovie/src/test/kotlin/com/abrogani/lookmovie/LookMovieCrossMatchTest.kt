@@ -62,6 +62,7 @@ class LookMovieCrossMatchTest {
         repeat(3) { expectThat(api.getByFuzzy(source("It", 2017, "tt1"))).isA<Movie>() }
 
         expectThat(site.requests).hasSize(1)
+        expectThat(site.requests.single().url.queryParameter("sort")).isNull() // best match
     }
 
     @Test

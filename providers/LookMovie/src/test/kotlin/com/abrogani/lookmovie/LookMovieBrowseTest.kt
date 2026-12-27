@@ -92,6 +92,24 @@ class LookMovieBrowseTest {
     }
 
     @Test
+    fun `searches are sorted by top imdb unless changed`() = runTest {
+        site.answer("/v2/movies/search", """{"items":[],"_meta":{"pageCount":0}}""")
+        val api = LookMovieSearchApi(site.client, PROVIDER_ID)
+        val sort = api.filters.flatten().filterIsInstance<Filter.Select<*>>().first { it.name == "Sort by" }
+
+        api.search("it", 1)
+        api.search("it", 1, api.filters)
+        sort.options.indices.forEach {
+            sort.state = it
+            api.search("it", 1, api.filters)
+        }
+
+        expectThat(sort.options.first()).isEqualTo("Top IMDb")
+        expectThat(site.requests.map { it.url.queryParameter("sort") })
+            .containsExactly("-rating", "-rating", "-rating", null, "-year", "year", "title", "-title", "rating")
+    }
+
+    @Test
     fun `the type filter searches shows`() = runTest {
         site.answer("/v2/shows/search", fixture("shows_search_office.json"))
         val api = LookMovieSearchApi(site.client, PROVIDER_ID)
