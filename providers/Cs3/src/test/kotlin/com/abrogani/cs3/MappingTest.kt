@@ -124,7 +124,7 @@ class MappingTest {
     }
 
     @Test
-    fun `ids decide before years`() = runTest {
+    fun `a matching id proves a title and a wrong one needs title and year to agree`() = runTest {
         LoadResponse.simklIdPrefix = "simkl"
         val media = show(full(1, 1))
         val exact = TitleMatcher.Match(70, null, needsProof = false)
@@ -141,7 +141,9 @@ class MappingTest {
         assertFalse(MediaFinder.accepts(response(null), media, loose))
         assertTrue(MediaFinder.accepts(response(2020), media, loose))
         assertTrue(MediaFinder.accepts(response(1990, "tt1"), media, loose))
-        assertFalse(MediaFinder.accepts(response(2020, "tt2"), media, exact))
+        assertTrue(MediaFinder.accepts(response(2020, "tt2"), media, exact))
+        assertFalse(MediaFinder.accepts(response(null, "tt2"), media, exact))
+        assertFalse(MediaFinder.accepts(response(2020, "tt2"), media, loose))
     }
 
     @Test

@@ -40,9 +40,16 @@ internal class MediaFinder {
 
         for (candidate in candidates(api, media, episode)) {
             val response = api.load(candidate.url) ?: continue
-            if (!accepts(response, media, candidate.match)) continue
+            if (!accepts(response, media, candidate.match)) {
+                infoLog("[Cs3] ${api.name} rejected ${response.name} (${response.year}, ids ${response.externalIds()})")
+                continue
+            }
 
-            val data = data(response, media, episode, candidate.match.season) ?: continue
+            val data = data(response, media, episode, candidate.match.season)
+            if (data == null) {
+                infoLog("[Cs3] ${api.name} has ${response.name}, but not the wanted episode or type")
+                continue
+            }
             infoLog("[Cs3] ${api.name} matched ${media.title} to ${response.name} (${response.year})")
             cache[key] = Found(candidate.url, candidate.match.season)
             return data
@@ -55,7 +62,10 @@ internal class MediaFinder {
         val wanted = WantedTitle(media.title, media.releaseDate?.toYear(), episode?.season)
         val wantedType = if (episode == null) MediaType.MOVIE else MediaType.SHOW
 
-        return api.search(media.title, 1)?.items.orEmpty()
+        val results = api.search(media.title, 1)?.items.orEmpty()
+        infoLog("[Cs3] ${api.name} returned ${results.size} results: ${results.take(3).map { "${it.name} (${it.year})" }}")
+
+        return results
             .mapNotNull { item ->
                 val match = TitleMatcher.match(wanted, item.name, item.year) ?: return@mapNotNull null
                 Candidate(item.url, match, match.score - if (item.mediaType == wantedType) 0 else 10)
@@ -89,9 +99,9 @@ internal class MediaFinder {
             val ids = response.externalIds()
             val comparable = ID_SOURCES.filter { it in ids && it in media.externalIds }
             if (comparable.any { ids[it] == media.externalIds[it] }) return true
-            if (comparable.isNotEmpty()) return false
 
             val sameYear = TitleMatcher.agrees(media.releaseDate?.toYear(), response.year)
+            if (comparable.isNotEmpty()) return !match.needsProof && sameYear == true
             if (match.season != null) return true
 
             return if (match.needsProof) sameYear == true else sameYear != false
