@@ -111,7 +111,7 @@ quickjs = { module = "app.cash.quickjs:quickjs-android", version.ref = "quickjs"
 rhino = { module = "org.mozilla:rhino", version.ref = "rhino" }
 rhino-android = { module = "com.faendir.rhino:rhino-android", version.ref = "rhino-android" }
 tmdb-java = { module = "com.uwetrottmann.tmdb2:tmdb-java", version.ref = "tmdb-java" }
-kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+kotlinx-datetime-jvm = { module = "org.jetbrains.kotlinx:kotlinx-datetime-jvm", version.ref = "kotlinx-datetime" }
 androidx-preference = { module = "androidx.preference:preference", version.ref = "androidx-preference" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
 androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "androidx-fragment" }
