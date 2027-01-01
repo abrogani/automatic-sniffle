@@ -164,4 +164,51 @@ class LookMovieBrowseTest {
         expectThat(show.getEpisode(2, 1)?.id?.toLongOrNull()).isNotNull()
         expectThat(site.requests).hasSize(1)
     }
+
+    @Test
+    fun `protocol relative images are given a scheme`() = runTest {
+        site.answer(
+            "/v2/movies/index",
+            """{"items":[{
+                "slug":"a","title":"A",
+                "poster":{"w500":"//lmscript.xyz/images/p/w500/a.webp"},
+                "backdrop":{"w1280":"//lmscript.xyz/images/b/w1280/a.webp"}
+            },{
+                "slug":"b","title":"B",
+                "poster":{"w500":"https://lmscript.xyz/images/p/w500/b.webp"}
+            }],"_meta":{"currentPage":1,"pageCount":1}}"""
+        )
+        val api = LookMovieCatalogApi(site.client, PROVIDER_ID)
+
+        val (first, second) = api.getCatalogItems(api.getCatalogs().first(), 1).results
+
+        expectThat(first) {
+            get { posterImage }.isEqualTo("https://lmscript.xyz/images/p/w500/a.webp")
+            get { backdropImage }.isEqualTo("https://lmscript.xyz/images/b/w1280/a.webp")
+        }
+        expectThat(second.posterImage).isEqualTo("https://lmscript.xyz/images/p/w500/b.webp")
+    }
+
+    @Test
+    fun `protocol relative cast photos and episode stills are given a scheme`() = runTest {
+        site.answer(
+            "/v2/shows/view",
+            """{"slug":"a","title":"A",
+                "cast":[{"full_name":"C","photo":{"w185":"//lmscript.xyz/images/f/w185/c.webp"}}],
+                "episodes":[
+                    {"id":1,"season":1,"episode":1,"still_path":"//lmscript.xyz/images/s/e.webp"},
+                    {"id":2,"season":1,"episode":2,"still_path":"https://lmscript.xyz/images/s/f.webp"},
+                    {"id":3,"season":1,"episode":3,"still_path":"/g.webp"}
+                ]}"""
+        )
+
+        val show = LookMovieMetadataApi(site.client, PROVIDER_ID).getShow(partial(MediaType.SHOW, "a"))
+
+        expectThat(show.casts.single().profileImage).isEqualTo("https://lmscript.xyz/images/f/w185/c.webp")
+        expectThat((show.seasons.single() as Season.Full).episodes.map { it.image }).containsExactly(
+            "https://lmscript.xyz/images/s/e.webp",
+            "https://lmscript.xyz/images/s/f.webp",
+            null,
+        )
+    }
 }

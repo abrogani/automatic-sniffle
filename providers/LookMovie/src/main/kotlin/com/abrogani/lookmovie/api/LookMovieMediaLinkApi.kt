@@ -3,6 +3,7 @@ package com.abrogani.lookmovie.api
 import com.abrogani.lookmovie.dto.LinksDto
 import com.abrogani.lookmovie.extensions.orNullIfBlank
 import com.abrogani.lookmovie.extensions.streamExpiryMillis
+import com.abrogani.lookmovie.extensions.withScheme
 import com.flixclusive.model.media.MediaMetadata
 import com.flixclusive.model.media.PartialMedia
 import com.flixclusive.model.media.common.tv.Episode
@@ -69,14 +70,14 @@ internal class LookMovieMediaLinkApi(
 
     private fun emit(links: LinksDto, onLinkFound: (MediaLink) -> Unit) {
         links.subtitles.orEmpty().forEach { subtitle ->
-            val url = subtitle.url.orNullIfBlank() ?: return@forEach
+            val url = subtitle.url.orNullIfBlank()?.withScheme() ?: return@forEach
             val language = subtitle.language.orNullIfBlank() ?: subtitle.isoCode.orNullIfBlank() ?: return@forEach
 
             onLinkFound(Subtitle(language = language, url = url))
         }
 
         val streams = links.streams.orEmpty()
-            .mapNotNull { (quality, url) -> url.orNullIfBlank()?.let { quality to it } }
+            .mapNotNull { (quality, url) -> url.orNullIfBlank()?.let { quality to it.withScheme() } }
             .sortedByDescending { (quality, _) -> quality.filter(Char::isDigit).toIntOrNull() ?: 0 }
 
         check(streams.isNotEmpty()) { "LookMovie has no streams for this title yet" }

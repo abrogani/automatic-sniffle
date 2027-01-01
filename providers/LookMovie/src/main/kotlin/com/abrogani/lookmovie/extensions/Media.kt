@@ -88,6 +88,7 @@ private fun CastDto.toCast(): Cast? = fullName.orNullIfBlank()?.let {
 /** The first non-blank image among [sizes], or whichever one exists. */
 private fun Map<String, String?>?.pick(vararg sizes: String): String? {
     if (this == null) return null
-    return sizes.firstNotNullOfOrNull { this[it].orNullIfBlank() }
+    val image = sizes.firstNotNullOfOrNull { this[it].orNullIfBlank() }
         ?: values.firstNotNullOfOrNull { it.orNullIfBlank() }
+    return image?.withScheme()
 }

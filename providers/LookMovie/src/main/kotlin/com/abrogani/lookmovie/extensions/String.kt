@@ -18,6 +18,8 @@ internal fun String?.toDateMillis(): Long? =
 
 internal fun String?.orNullIfBlank(): String? = this?.trim()?.takeIf { it.isNotEmpty() }
 
+internal fun String.withScheme(): String = if (startsWith("//")) "https:$this" else this
+
 internal fun Long.toYear(): Int = Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).year
 
 /** Ignores case, accents and punctuation. */

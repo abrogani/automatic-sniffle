@@ -72,6 +72,24 @@ class LookMovieLinksTest {
     }
 
     @Test
+    fun `links work with and without a scheme`() = runTest {
+        site.answer(WATCH, "{}").answer(
+            MOVIE,
+            """{"streams":{"720p":"//a.b/hd.m3u8","480p":"https://a.b/sd.m3u8"},"subtitles":[
+                {"language":"English","url":"//a.b/en.vtt"},
+                {"language":"French","url":"https://a.b/fr.vtt"}
+            ]}""",
+        )
+
+        expectThat(links().map { it.url }).containsExactly(
+            "https://a.b/en.vtt",
+            "https://a.b/fr.vtt",
+            "https://a.b/hd.m3u8",
+            "https://a.b/sd.m3u8",
+        )
+    }
+
+    @Test
     fun `a captcha is solved once and its cookie is sent`() = runTest {
         site.answer(WATCH, """{"captcha_required":true}""", 428)
             .answer(WATCH, """{"ok":true}""")

@@ -12,6 +12,7 @@ import com.abrogani.lookmovie.extensions.releaseMillis
 import com.abrogani.lookmovie.extensions.toDateMillis
 import com.abrogani.lookmovie.extensions.toMovie
 import com.abrogani.lookmovie.extensions.toPartialMedia
+import com.abrogani.lookmovie.extensions.withScheme
 import com.flixclusive.model.media.Movie
 import com.flixclusive.model.media.PartialMedia
 import com.flixclusive.model.media.Show
@@ -90,7 +91,7 @@ internal class LookMovieMetadataApi(
             title = title.orNullIfBlank(),
             overview = description.orNullIfBlank(),
             releaseDate = releaseDate,
-            image = stillPath.orNullIfBlank()?.takeIf { it.startsWith("http") },
+            image = stillPath.orNullIfBlank()?.withScheme()?.takeIf { it.startsWith("http") },
         )
     }
 }
